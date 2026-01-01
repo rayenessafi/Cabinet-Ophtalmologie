@@ -1,0 +1,83 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Statistiques - Médecin{% endblock %}
+
+{% block body %}
+<div class="container-fluid">
+    <div class="row">
+        {% include 'components/sidebar.html.twig' %}
+        
+        <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4" style="margin-top: 50px;">
+            <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                <h1 class="h2">Statistiques</h1>
+                <div class="btn-toolbar mb-2 mb-md-0">
+                    <a href="{{ path('super_admin_dashboard') }}" class="btn btn-secondary">
+                        <i class="bi bi-arrow-left"></i> Retour au tableau de bord
+                    </a>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-4">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="mb-0">Total des rendez-vous</h5>
+                        </div>
+                        <div class="card-body text-center">
+                            <h2 class="display-4">{{ rendezVous|length }}</h2>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 mb-4">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="mb-0">Rendez-vous confirmés</h5>
+                        </div>
+                        <div class="card-body text-center">
+                            <h2 class="display-4">
+                                {% set confirmes = rendezVous|filter(rdv => rdv.statut == 'confirmé')|length %}
+                                {{ confirmes }}
+                            </h2>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Liste des rendez-vous</h5>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Heure</th>
+                                    <th>Patient</th>
+                                    <th>Statut</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for rdv in rendezVous %}
+                                <tr>
+                                    <td>{{ rdv.dateRdv|date('d/m/Y') }}</td>
+                                    <td>{{ rdv.heureRdv|date('H:i') }}</td>
+                                    <td>{{ rdv.patient.nom ?? 'N/A' }}</td>
+                                    <td>
+                                        <span class="badge bg-{{ rdv.statut == 'confirmé' ? 'success' : (rdv.statut == 'en_attente' ? 'warning' : 'secondary') }}">
+                                            {{ rdv.statut }}
+                                        </span>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+{% endblock %}

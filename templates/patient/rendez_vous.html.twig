@@ -1,0 +1,137 @@
+{# templates/patient/rendez_vous.html.twig #}
+{% extends 'base.html.twig' %}
+
+{% block title %}Mes Rendez-vous{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4" style="margin-right: 200px; margin-top: 50px;">
+        <h1>Mes Rendez-vous</h1>
+        <a href="{{ path('patient_nouveau_rdv') }}" class="btn btn-primary">
+            <i class="bi bi-plus-circle"></i> Nouveau rendez-vous
+        </a>
+    </div>
+
+    {# Messages flash #}
+    {% for message in app.flashes('success') %}
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    {% endfor %}
+
+    {% for message in app.flashes('warning') %}
+        <div class="alert alert-warning alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    {% endfor %}
+
+    {% if rendezVous is empty %}
+        <div class="alert alert-info">
+            <i class="bi bi-info-circle"></i> Vous n'avez aucun rendez-vous pour le moment.
+            <a href="{{ path('patient_nouveau_rdv') }}" class="alert-link">Prendre un rendez-vous</a>
+        </div>
+    {% else %}
+        <div class="card">
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Heure</th>
+                                <th>Service</th>
+                                <th>Médecin</th>
+                                <th>Statut</th>
+                                <th>Notes</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for rdv in rendezVous %}
+                                <tr>
+                                    <td>{{ rdv.dateRdv|date('d/m/Y') }}</td>
+                                    <td>{{ rdv.heureRdv|date('H:i') }}</td>
+                                    <td>
+                                        <strong>{{ rdv.service.nom }}</strong>
+                                        {% if rdv.service.dureeMinutes %}
+                                            <br>
+                                            <small class="text-muted">
+                                                <i class="bi bi-clock"></i> {{ rdv.service.dureeMinutes }} min
+                                            </small>
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        {% if rdv.medecin %}
+                                            Dr. {{ rdv.medecin.nom }} {{ rdv.medecin.prenom }}
+                                        {% else %}
+                                            <span class="text-muted">Non assigné</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        {% if rdv.statut == 'attente' %}
+                                            <span class="badge bg-warning text-dark">
+                                                <i class="bi bi-hourglass-split"></i> En attente
+                                            </span>
+                                        {% elseif rdv.statut == 'confirme' %}
+                                            <span class="badge bg-success">
+                                                <i class="bi bi-check-circle"></i> Confirmé
+                                            </span>
+                                        {% elseif rdv.statut == 'annule' %}
+                                            <span class="badge bg-danger">
+                                                <i class="bi bi-x-circle"></i> Annulé
+                                            </span>
+                                        {% elseif rdv.statut == 'termine' %}
+                                            <span class="badge bg-info">
+                                                <i class="bi bi-check-all"></i> Terminé
+                                            </span>
+                                        {% else %}
+                                            <span class="badge bg-secondary">{{ rdv.statut }}</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        {% if rdv.notes %}
+                                            <small class="text-muted">{{ rdv.notes|slice(0, 50) }}{% if rdv.notes|length > 50 %}...{% endif %}</small>
+                                        {% else %}
+                                            <span class="text-muted">-</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        {% if rdv.statut not in ['annule', 'termine'] %}
+                                            <a href="{{ path('patient_annuler_rdv', {'id': rdv.id}) }}" 
+                                               class="btn btn-sm btn-outline-danger"
+                                               onclick="return confirm('Êtes-vous sûr de vouloir annuler ce rendez-vous ?');">
+                                                <i class="bi bi-trash"></i> Annuler
+                                            </a>
+                                        {% else %}
+                                            <span class="text-muted">-</span>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        {# Légende des statuts #}
+        <div class="mt-3">
+            <small class="text-muted">
+                <strong>Légende :</strong>
+                <span class="badge bg-warning text-dark">En attente</span> En attente de confirmation |
+                <span class="badge bg-success">Confirmé</span> Rendez-vous confirmé |
+                <span class="badge bg-danger">Annulé</span> Rendez-vous annulé |
+                <span class="badge bg-info">Terminé</span> Rendez-vous terminé
+            </small>
+        </div>
+    {% endif %}
+
+    <div class="mt-4">
+        <a href="{{ path('patient_dashboard') }}" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left"></i> Retour au tableau de bord
+        </a>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,300 @@
+{# templates/admin/dashboard.html.twig #}
+{% extends 'base.html.twig' %}
+
+{% block title %}Tableau de bord - Admin{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --secondary: #475569;
+            --success: #059669;
+            --warning: #d97706;
+            --danger: #dc2626;
+            --info: #0284c7;
+            --purple: #7c3aed;
+        }
+
+        body {
+            background: #f1f5f9;
+        }
+
+        .sidebar {
+            background: white;
+            min-height: calc(100vh - 56px);
+            box-shadow: 2px 0 8px rgba(0, 0, 0, 0.05);
+            position: fixed;
+            left: 0;
+            top: 56px;
+            width: 16.66666667%;
+            max-height: calc(100vh - 56px);
+            overflow-y: auto;
+            padding-top: 20px;
+        }
+
+        .sidebar .nav-link {
+            color: #475569;
+            padding: 12px 20px;
+            margin: 4px 8px;
+            border-radius: 10px;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .sidebar .nav-link:hover {
+            background: #f1f5f9;
+            color: var(--primary);
+            transform: translateX(4px);
+        }
+
+        .sidebar .nav-link.active {
+            background: linear-gradient(135deg, #1e3a8a 0%, #312e81 100%);
+            color: white;
+            box-shadow: 0 4px 12px rgba(30, 58, 138, 0.2);
+        }
+
+        .stat-card {
+            border: none;
+            border-radius: 16px;
+            transition: all 0.3s;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-card.blue::before { background: #1e3a8a; }
+        .stat-card.green::before { background: #059669; }
+        .stat-card.yellow::before { background: #d97706; }
+        .stat-card.cyan::before { background: #0284c7; }
+
+        .stat-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+        }
+
+        .stat-card.blue .stat-icon { background: rgba(30, 58, 138, 0.08); color: #1e3a8a; }
+        .stat-card.green .stat-icon { background: rgba(5, 150, 105, 0.08); color: #059669; }
+        .stat-card.yellow .stat-icon { background: rgba(217, 119, 6, 0.08); color: #d97706; }
+        .stat-card.cyan .stat-icon { background: rgba(2, 132, 199, 0.08); color: #0284c7; }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .table-card {
+            border: none;
+            border-radius: 16px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .table thead th {
+            background: #f8fafc;
+            border: none;
+            font-weight: 600;
+            color: #1e293b;
+            padding: 16px;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 0.05em;
+        }
+
+        .table tbody td {
+            padding: 16px;
+            vertical-align: middle;
+            border-color: #f3f4f6;
+        }
+
+        .badge {
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-weight: 500;
+        }
+    </style>
+{% endblock %}
+
+{% block body %}
+<div class="container-fluid">
+    <div class="row">
+        {% include 'components/sidebar.html.twig' %}
+        
+        <!-- Main Content -->
+        <div class="col-md-9 col-lg-10 p-4" style="margin-left: 10%; margin-top: 50px;">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h1 class="mb-1">Tableau de bord</h1>
+                    <p class="text-muted mb-0">Vue d'ensemble de la gestion</p>
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                    <span class="badge bg-primary">Secrétaire</span>
+                    <span class="text-muted">{{ app.user.prenom }} {{ app.user.nom }}</span>
+                </div>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="row g-4 mb-4">
+                <div class="col-md-6 col-lg-3">
+                    <div class="card stat-card blue">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                <div class="stat-icon">
+                                    <i class="bi bi-people"></i>
+                                </div>
+                            </div>
+                            <h3 class="stat-value">{{ stats.patients }}</h3>
+                            <p class="text-muted mb-0">Patients</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3">
+                    <div class="card stat-card green">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                <div class="stat-icon">
+                                    <i class="bi bi-calendar-check"></i>
+                                </div>
+                            </div>
+                            <h3 class="stat-value">{{ stats.rdv_aujourdhui }}</h3>
+                            <p class="text-muted mb-0">RDV Aujourd'hui</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3">
+                    <div class="card stat-card yellow">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                <div class="stat-icon">
+                                    <i class="bi bi-hourglass-split"></i>
+                                </div>
+                            </div>
+                            <h3 class="stat-value">{{ stats.rdv_attente }}</h3>
+                            <p class="text-muted mb-0">En attente</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3">
+                    <div class="card stat-card cyan">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                <div class="stat-icon">
+                                    <i class="bi bi-check2-circle"></i>
+                                </div>
+                            </div>
+                            <h3 class="stat-value">{{ stats.rdv_confirme }}</h3>
+                            <p class="text-muted mb-0">Confirmés</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Actions rapides -->
+            <div class="row g-3 mb-4">
+                <div class="col-md-3">
+                    <a href="{{ path('admin_nouvel_utilisateur') }}" class="btn btn-primary w-100">
+                        <i class="bi bi-person-plus me-2"></i>Nouvel utilisateur
+                    </a>
+                </div>
+                <div class="col-md-3">
+                    <a href="{{ path('admin_nouveau_service') }}" class="btn btn-success w-100">
+                        <i class="bi bi-plus-circle me-2"></i>Nouveau service
+                    </a>
+                </div>
+                <div class="col-md-3">
+                    <a href="{{ path('admin_rdv') }}" class="btn btn-info w-100 text-white">
+                        <i class="bi bi-calendar3 me-2"></i>Voir rendez-vous
+                    </a>
+                </div>
+                <div class="col-md-3">
+                    <a href="{{ path('admin_users') }}" class="btn btn-secondary w-100">
+                        <i class="bi bi-people me-2"></i>Gérer utilisateurs
+                    </a>
+                </div>
+            </div>
+
+            <!-- Rendez-vous d'aujourd'hui -->
+            <div class="card table-card">
+                <div class="card-header bg-white border-0 d-flex justify-content-between align-items-center py-3">
+                    <h5 class="mb-0"><i class="bi bi-calendar-check me-2"></i>Rendez-vous d'aujourd'hui</h5>
+                    <span class="badge bg-primary">{{ rdvAujourdhui|length }} RDV</span>
+                </div>
+                <div class="card-body p-0">
+                    {% if rdvAujourdhui|length > 0 %}
+                        <div class="table-responsive">
+                            <table class="table table-hover mb-0">
+                                <thead>
+                                    <tr>
+                                        <th>Heure</th>
+                                        <th>Patient</th>
+                                        <th>Service</th>
+                                        <th>Statut</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for rdv in rdvAujourdhui %}
+                                        <tr>
+                                            <td><strong>{{ rdv.heureRdv|date('H:i') }}</strong></td>
+                                            <td>
+                                                <div>
+                                                    <strong>{{ rdv.patient.prenom }} {{ rdv.patient.nom }}</strong>
+                                                    <br><small class="text-muted">{{ rdv.patient.telephone }}</small>
+                                                </div>
+                                            </td>
+                                            <td>{{ rdv.service.nom }}</td>
+                                            <td>
+                                                {% if rdv.statut == 'confirmé' %}
+                                                    <span class="badge bg-success">Confirmé</span>
+                                                {% elseif rdv.statut == 'en_attente' %}
+                                                    <span class="badge bg-warning text-dark">En attente</span>
+                                                {% elseif rdv.statut == 'annulé' %}
+                                                    <span class="badge bg-danger">Annulé</span>
+                                                {% else %}
+                                                    <span class="badge bg-secondary">{{ rdv.statut }}</span>
+                                                {% endif %}
+                                            </td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    {% else %}
+                        <div class="text-center py-5 text-muted">
+                            <i class="bi bi-calendar-x display-4 d-block mb-3"></i>
+                            <p>Aucun rendez-vous prévu aujourd'hui</p>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+
+
+
+
+

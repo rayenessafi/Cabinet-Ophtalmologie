@@ -1,0 +1,48 @@
+{% extends 'base_auth.html.twig' %}
+
+{% block title %}Connexion – Cabinet d'Ophtalmologie{% endblock %}
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+{% endblock %}
+
+{% block body %}
+
+<div class="login-page">
+
+    <div class="login-card">
+
+        <div class="login-header">
+            <img src="https://cdn-icons-png.flaticon.com/512/2967/2967350.png" alt="Eye Logo">
+            <h2>Cabinet d'Ophtalmologie</h2>
+            <p>Accès sécurisé</p>
+        </div>
+
+        {% if error %}
+            <div class="error-message">
+                {{ error.messageKey|trans(error.messageData, 'security') }}
+            </div>
+        {% endif %}
+
+        <form method="post">
+
+            <div class="input-group">
+                <label>Email</label>
+                <input type="email" name="email" value="{{ last_username }}" required>
+            </div>
+
+            <div class="input-group">
+                <label>Mot de passe</label>
+                <input type="password" name="password" required>
+            </div>
+
+            <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+
+            <button type="submit" class="login-btn">Se connecter</button>
+
+        </form>
+    </div>
+
+</div>
+
+{% endblock %}

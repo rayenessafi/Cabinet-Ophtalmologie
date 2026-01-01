@@ -1,0 +1,517 @@
+{# templates/super_admin/dashboard.html.twig #}
+{% extends 'base.html.twig' %}
+
+{% block title %}Tableau de bord - Super Admin{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --secondary: #475569;
+            --success: #059669;
+            --warning: #d97706;
+            --danger: #dc2626;
+            --info: #0284c7;
+            --purple: #7c3aed;
+            --dark: #0f172a;
+            --light-bg: #f8fafc;
+        }
+
+        body {
+            background: #f1f5f9;
+        }
+
+        .navbar-custom {
+            background: linear-gradient(135deg, #1e3a8a 0%, #312e81 100%);
+            box-shadow: 0 2px 12px rgba(30, 58, 138, 0.15);
+        }
+
+        .sidebar {
+            background: white;
+            min-height: calc(100vh - 56px);
+            box-shadow: 2px 0 8px rgba(0, 0, 0, 0.05);
+            position: fixed;
+            left: 0;
+            top: 56px;
+            width: 16.66666667%;
+            max-height: calc(100vh - 56px);
+            overflow-y: auto;
+            padding-top: 20px;
+        }
+
+        .sidebar .nav-link {
+            color: #475569;
+            padding: 12px 20px;
+            margin: 4px 8px;
+            border-radius: 10px;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .sidebar .nav-link:hover {
+            background: #f1f5f9;
+            color: var(--primary);
+            transform: translateX(4px);
+        }
+
+        .sidebar .nav-link.active {
+            background: linear-gradient(135deg, #1e3a8a 0%, #312e81 100%);
+            color: white;
+            box-shadow: 0 4px 12px rgba(30, 58, 138, 0.2);
+        }
+
+        .stat-card {
+            border: none;
+            border-radius: 16px;
+            transition: all 0.3s;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-card.blue::before { background: #1e3a8a; }
+        .stat-card.green::before { background: #059669; }
+        .stat-card.yellow::before { background: #d97706; }
+        .stat-card.cyan::before { background: #0284c7; }
+        .stat-card.red::before { background: #dc2626; }
+        .stat-card.purple::before { background: #7c3aed; }
+
+        .stat-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+        }
+
+        .stat-card.blue .stat-icon { background: rgba(30, 58, 138, 0.08); color: #1e3a8a; }
+        .stat-card.green .stat-icon { background: rgba(5, 150, 105, 0.08); color: #059669; }
+        .stat-card.yellow .stat-icon { background: rgba(217, 119, 6, 0.08); color: #d97706; }
+        .stat-card.cyan .stat-icon { background: rgba(2, 132, 199, 0.08); color: #0284c7; }
+        .stat-card.red .stat-icon { background: rgba(220, 38, 38, 0.08); color: #dc2626; }
+        .stat-card.purple .stat-icon { background: rgba(124, 58, 237, 0.08); color: #7c3aed; }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .action-btn {
+            border-radius: 12px;
+            padding: 16px;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+        }
+
+        .action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+        }
+
+        .table-card {
+            border: none;
+            border-radius: 16px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .table thead th {
+            background: #f8fafc;
+            border: none;
+            font-weight: 600;
+            color: #1e293b;
+            padding: 16px;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 0.05em;
+        }
+
+        .table tbody td {
+            padding: 16px;
+            vertical-align: middle;
+            border-color: #f3f4f6;
+        }
+
+        .badge {
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-weight: 500;
+        }
+
+        .quick-stat-item {
+            background: #f8fafc;
+            padding: 12px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid #e2e8f0;
+            margin-bottom: 8px;
+        }
+
+        .btn-group-actions .btn {
+            border-radius: 8px;
+            margin: 0 2px;
+        }
+    </style>
+{% endblock %}
+
+{% block body %}
+<div class="container-fluid">
+    <div class="row">
+        <!-- Sidebar -->
+        <div class="col-md-2 p-0">
+            <div class="sidebar">
+                <nav class="nav flex-column py-3">
+                    <a class="nav-link active" href="{{ path('super_admin_dashboard') }}">
+                        <i class="bi bi-speedometer2 me-2"></i> Tableau de bord
+                    </a>
+                    <a class="nav-link" href="{{ path('super_admin_rendez_vous') }}">
+                        <i class="bi bi-calendar-check me-2"></i> Rendez-vous
+                    </a>
+                    <a class="nav-link" href="{{ path('super_admin_calendar') }}">
+                        <i class="bi bi-calendar3 me-2"></i> Calendrier
+                    </a>
+                    
+                    <a class="nav-link" href="{{ path('super_admin_nouvelle_disponibilite') }}">
+                        <i class="bi bi-clock-history me-2"></i> Disponibilités
+                    </a>
+                    <a class="nav-link" href="{{ path('super_admin_services') }}">
+                        <i class="bi bi-list-check me-2"></i> Services
+                    </a>
+                    <a class="nav-link" href="{{ path('super_admin_rapports') }}">
+                        <i class="bi bi-file-earmark-text me-2"></i> Rapports
+                    </a>
+                    <a class="nav-link" href="{{ path('super_admin_parametres') }}">
+                        <i class="bi bi-gear me-2"></i> Paramètres
+                    </a>
+                </nav>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="col-md-10 p-4" style="margin-left: 13%; margin-top: 50px;">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h1 class="mb-1">Tableau de bord</h1>
+                    <p class="text-muted mb-0">Vue d'ensemble de votre cabinet</p>
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                    <span class="badge" style="background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);">Super Admin</span>
+                    <span class="text-muted">Dr. {{ app.user.nom }}</span>
+                </div>
+            </div>
+
+            <!-- Messages Flash -->
+            {% for message in app.flashes('success') %}
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            {% endfor %}
+
+            <!-- Stats Cards -->
+            <div class="row g-4 mb-4">
+                <div class="col-md-4 col-lg-2">
+                    <div class="card stat-card blue">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                <div class="stat-icon">
+                                    <i class="bi bi-calendar3"></i>
+                                </div>
+                            </div>
+                            <h3 class="stat-value">{{ stats.total }}</h3>
+                            <p class="text-muted mb-0">Total RDV</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4 col-lg-2">
+                    <div class="card stat-card green">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                <div class="stat-icon">
+                                    <i class="bi bi-check-circle"></i>
+                                </div>
+                            </div>
+                            <h3 class="stat-value">{{ stats.aujourdhui }}</h3>
+                            <p class="text-muted mb-0">Aujourd'hui</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4 col-lg-2">
+                    <div class="card stat-card yellow">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                <div class="stat-icon">
+                                    <i class="bi bi-hourglass-split"></i>
+                                </div>
+                            </div>
+                            <h3 class="stat-value">{{ stats.attente }}</h3>
+                            <p class="text-muted mb-0">En attente</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4 col-lg-2">
+                    <div class="card stat-card cyan">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                <div class="stat-icon">
+                                    <i class="bi bi-check2-circle"></i>
+                                </div>
+                            </div>
+                            <h3 class="stat-value">{{ stats.confirmes }}</h3>
+                            <p class="text-muted mb-0">Confirmés</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4 col-lg-2">
+                    <div class="card stat-card purple">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                <div class="stat-icon">
+                                    <i class="bi bi-people"></i>
+                                </div>
+                            </div>
+                            <h3 class="stat-value">{{ stats.totalPatients ?? 0 }}</h3>
+                            <p class="text-muted mb-0">Patients</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4 col-lg-2">
+                    <div class="card stat-card red">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                <div class="stat-icon">
+                                    <i class="bi bi-x-circle"></i>
+                                </div>
+                            </div>
+                            <h3 class="stat-value">{{ stats.annules ?? 0 }}</h3>
+                            <p class="text-muted mb-0">Annulés</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Actions rapides -->
+            <div class="row g-3 mb-4">
+                <div class="col-md-3">
+                    <a href="{{ path('super_admin_nouvelle_disponibilite') }}" class="btn btn-primary action-btn w-100">
+                        <i class="bi bi-clock me-2"></i>Nouvelle Disponibilité
+                    </a>
+                </div>
+                <div class="col-md-3">
+                    <a href="{{ path('admin_users') }}" class="btn btn-warning action-btn w-100">
+                        <i class="bi bi-person-gear me-2"></i>Gérer Secrétaires
+                    </a>
+                </div>
+                <div class="col-md-3">
+                    <a href="{{ path('super_admin_calendar') }}" class="btn btn-info action-btn w-100 text-white">
+                        <i class="bi bi-calendar3 me-2"></i>Voir Calendrier
+                    </a>
+                </div>
+                <div class="col-md-3">
+                    <a href="{{ path('super_admin_rendez_vous') }}" class="btn btn-secondary action-btn w-100">
+                        <i class="bi bi-list-ul me-2"></i>Tous les RDV
+                    </a>
+                </div>
+            </div>
+
+            <!-- Tables -->
+            <div class="row g-4">
+                <!-- Rendez-vous d'aujourd'hui -->
+                <div class="col-lg-8">
+                    <div class="card table-card">
+                        <div class="card-header bg-white border-0 d-flex justify-content-between align-items-center py-3">
+                            <h5 class="mb-0"><i class="bi bi-calendar-check me-2"></i>Rendez-vous d'aujourd'hui</h5>
+                            <span class="badge bg-primary">{{ rdvAujourdhui|length }} RDV</span>
+                        </div>
+                        <div class="card-body p-0">
+                            {% if rdvAujourdhui|length > 0 %}
+                                <div class="table-responsive">
+                                    <table class="table table-hover mb-0">
+                                        <thead>
+                                            <tr>
+                                                <th>Heure</th>
+                                                <th>Patient</th>
+                                                <th>Service</th>
+                                                <th>Durée</th>
+                                                <th>Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            {% for rdv in rdvAujourdhui %}
+                                                <tr>
+                                                    <td><strong>{{ rdv.heureRdv|date('H:i') }}</strong></td>
+                                                    <td>
+                                                        <div>
+                                                            <strong>{{ rdv.patient.prenom }} {{ rdv.patient.nom }}</strong>
+                                                            <br><small class="text-muted">{{ rdv.patient.telephone }}</small>
+                                                        </div>
+                                                    </td>
+                                                    <td>{{ rdv.service.nom }}</td>
+                                                    <td>
+                                                        <span class="badge bg-light text-dark">
+                                                            <i class="bi bi-clock"></i> {{ rdv.service.dureeMinutes }} min
+                                                        </span>
+                                                    </td>
+                                                    <td>
+                                                        <div class="btn-group btn-group-sm btn-group-actions">
+                                                            <a href="{{ path('super_admin_confirmer_rdv', {'id': rdv.id}) }}" 
+                                                               class="btn btn-success" title="Confirmer">
+                                                                <i class="bi bi-check"></i>
+                                                            </a>
+                                                            <a href="{{ path('super_admin_terminer_rdv', {'id': rdv.id}) }}" 
+                                                               class="btn btn-primary" title="Terminer">
+                                                                <i class="bi bi-flag"></i>
+                                                            </a>
+                                                            <a href="{{ path('super_admin_annuler_rdv', {'id': rdv.id}) }}" 
+                                                               class="btn btn-danger" title="Annuler"
+                                                               onclick="return confirm('Annuler ce rendez-vous ?');">
+                                                                <i class="bi bi-x"></i>
+                                                            </a>
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                            {% endfor %}
+                                        </tbody>
+                                    </table>
+                                </div>
+                            {% else %}
+                                <div class="text-center py-5 text-muted">
+                                    <i class="bi bi-calendar-x display-4 d-block mb-3"></i>
+                                    <p>Aucun rendez-vous prévu aujourd'hui</p>
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <!-- Prochains rendez-vous -->
+                    <div class="card table-card mt-4">
+                        <div class="card-header bg-white border-0 d-flex justify-content-between align-items-center py-3">
+                            <h5 class="mb-0"><i class="bi bi-clock-history me-2"></i>Prochains rendez-vous</h5>
+                            <span class="badge bg-secondary">{{ prochainsRdv|length }}</span>
+                        </div>
+                        <div class="card-body p-0">
+                            {% if prochainsRdv|length > 0 %}
+                                <div class="table-responsive">
+                                    <table class="table table-hover mb-0">
+                                        <thead>
+                                            <tr>
+                                                <th>Date</th>
+                                                <th>Heure</th>
+                                                <th>Patient</th>
+                                                <th>Service</th>
+                                                <th>Statut</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            {% for rdv in prochainsRdv|slice(0, 5) %}
+                                                <tr>
+                                                    <td>{{ rdv.dateRdv|date('d/m/Y') }}</td>
+                                                    <td>{{ rdv.heureRdv|date('H:i') }}</td>
+                                                    <td>{{ rdv.patient.prenom }} {{ rdv.patient.nom }}</td>
+                                                    <td><small>{{ rdv.service.nom }}</small></td>
+                                                    <td>
+                                                        {% if rdv.statut == 'confirmé' %}
+                                                            <span class="badge bg-success">Confirmé</span>
+                                                        {% elseif rdv.statut == 'en_attente' %}
+                                                            <span class="badge bg-warning text-dark">En attente</span>
+                                                        {% elseif rdv.statut == 'annulé' %}
+                                                            <span class="badge bg-danger">Annulé</span>
+                                                        {% elseif rdv.statut == 'terminé' %}
+                                                            <span class="badge bg-info">Terminé</span>
+                                                        {% else %}
+                                                            <span class="badge bg-secondary">{{ rdv.statut }}</span>
+                                                        {% endif %}
+                                                    </td>
+                                                </tr>
+                                            {% endfor %}
+                                        </tbody>
+                                    </table>
+                                </div>
+                            {% else %}
+                                <div class="text-center py-5 text-muted">
+                                    <i class="bi bi-calendar3 display-4 d-block mb-3"></i>
+                                    <p>Aucun prochain rendez-vous</p>
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Informations et statistiques -->
+                <div class="col-lg-4">
+                    <!-- Informations médecin -->
+                    <div class="card table-card mb-4">
+                        <div class="card-header bg-white border-0 py-3">
+                            <h5 class="mb-0"><i class="bi bi-person-circle me-2"></i>Mes informations</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="quick-stat-item">
+                                <span class="text-muted">Nom</span>
+                                <span class="fw-bold">Dr. {{ app.user.nom }}</span>
+                            </div>
+                            <div class="quick-stat-item">
+                                <span class="text-muted">Email</span>
+                                <span class="fw-bold">{{ app.user.email }}</span>
+                            </div>
+                            <div class="quick-stat-item">
+                                <span class="text-muted">Téléphone</span>
+                                <span class="fw-bold">{{ app.user.telephone ?? 'Non renseigné' }}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Statistiques rapides -->
+                    <div class="card table-card">
+                        <div class="card-header bg-white border-0 py-3">
+                            <h5 class="mb-0"><i class="bi bi-graph-up me-2"></i>Statistiques</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="quick-stat-item">
+                                <span class="text-muted">Cette semaine</span>
+                                <span class="fw-bold">{{ stats.semaine ?? 0 }} RDV</span>
+                            </div>
+                            <div class="quick-stat-item">
+                                <span class="text-muted">Ce mois</span>
+                                <span class="fw-bold">{{ stats.mois ?? 0 }} RDV</span>
+                            </div>
+                            <div class="quick-stat-item">
+                                <span class="text-muted">Taux confirmation</span>
+                                <span class="fw-bold">{{ stats.tauxConfirmation ?? 0 }}%</span>
+                            </div>
+                            <div class="quick-stat-item">
+                                <span class="text-muted">Taux annulation</span>
+                                <span class="fw-bold text-danger">{{ stats.tauxAnnulation ?? 0 }}%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

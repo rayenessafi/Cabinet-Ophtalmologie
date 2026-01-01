@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cabinet d'Ophtalmologie - Dr. Med</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --secondary: #0284c7;
+            --accent: #059669;
+            --dark: #0f172a;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        /* Navbar */
+        .navbar-custom {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
+            padding: 1rem 0;
+        }
+
+        .navbar-brand {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary) !important;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            color: #475569 !important;
+            margin: 0 0.5rem;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .nav-link:hover {
+            color: var(--primary) !important;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: all 0.3s;
+            transform: translateX(-50%);
+        }
+
+        .nav-link:hover::after {
+            width: 80%;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(135deg, #1e3a8a 0%, #312e81 50%, #0c4a6e 100%);
+            color: white;
+            padding: 120px 0 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="2" fill="white" opacity="0.1"/></svg>');
+            animation: float 20s linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-100px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            opacity: 0.95;
+            margin-bottom: 2rem;
+        }
+
+        .btn-primary-custom {
+            background: white;
+            color: var(--primary);
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-weight: 600;
+            border: none;
+            transition: all 0.3s;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-primary-custom:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+            color: var(--primary);
+        }
+
+        .btn-outline-custom {
+            border: 2px solid white;
+            color: white;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-outline-custom:hover {
+            background: white;
+            color: var(--primary);
+        }
+
+        /* Services Section */
+        .services-section {
+            padding: 80px 0;
+            background: #f8fafc;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: all 0.4s;
+            border: 2px solid transparent;
+            height: 100%;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px rgba(30, 58, 138, 0.15);
+        }
+
+        .service-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #1e3a8a, #312e81);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 2rem;
+            color: white;
+            transition: all 0.4s;
+        }
+
+        .service-card:hover .service-icon {
+            transform: rotateY(360deg);
+        }
+
+        /* Why Choose Us */
+        .why-section {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .feature-item {
+            padding: 30px;
+            border-radius: 15px;
+            transition: all 0.3s;
+            background: #f8fafc;
+            margin-bottom: 20px;
+        }
+
+        .feature-item:hover {
+            background: linear-gradient(135deg, rgba(30, 58, 138, 0.05), rgba(49, 46, 129, 0.05));
+            transform: translateX(10px);
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #059669, #047857);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        /* Stats Section */
+        .stats-section {
+            background: linear-gradient(135deg, #1e3a8a 0%, #312e81 100%);
+            color: white;
+            padding: 60px 0;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            background: linear-gradient(to right, #ffffff, #e0e7ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* Team Section */
+        .team-section {
+            padding: 80px 0;
+            background: #f8fafc;
+        }
+
+        .doctor-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s;
+        }
+
+        .doctor-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(30, 58, 138, 0.15);
+        }
+
+        .doctor-image {
+            width: 100%;
+            height: 300px;
+            background: linear-gradient(135deg, #1e3a8a, #312e81);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            color: white;
+        }
+
+        .doctor-info {
+            padding: 30px;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .contact-card {
+            background: #f8fafc;
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .contact-card:hover {
+            border-color: var(--primary);
+            background: white;
+            box-shadow: 0 10px 30px rgba(30, 58, 138, 0.1);
+        }
+
+        .contact-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #1e3a8a, #312e81);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: white;
+            font-size: 1.8rem;
+        }
+
+        /* Footer */
+        .footer {
+            background: #0f172a;
+            color: white;
+            padding: 60px 0 30px;
+        }
+
+        .footer h5 {
+            color: white;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .footer-link {
+            color: #94a3b8;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 10px;
+            transition: all 0.3s;
+        }
+
+        .footer-link:hover {
+            color: white;
+            padding-left: 5px;
+        }
+
+        .footer-starter {
+            color: #94a3b8;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+            transition: all 0.3s;
+            color: white;
+        }
+
+        .social-icon:hover {
+            background: white;
+            color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: #64748b;
+            margin-bottom: 3rem;
+        }
+
+        /* Hero Image Slider */
+        .hero-image-container {
+            position: relative;
+            width: 100%;
+            height: 500px;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+            background: linear-gradient(135deg, #1e3a8a, #312e81);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+        }
+
+        .hero-slide.active {
+            opacity: 1;
+        }
+
+        .hero-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+        }
+
+        .hero-image.active {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top navbar-custom">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="bi bi-eye-fill me-2"></i>
+                Cabinet Ophtalmologie
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#accueil">Accueil</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ path('app_services') }}">Services</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ path('app_about') }}">Notre Équipe</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ path('app_contact') }}">Contact</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{path('app_login')}}">
+                            <i class="bi bi-box-arrow-in-right me-1"></i>Connexion
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="accueil" class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-7 hero-content">
+                    <h1 class="hero-title">
+                        Prenez soin de votre vision
+                    </h1>
+                    <p class="hero-subtitle">
+                        Cabinet d'ophtalmologie moderne à Tunis. Expertise, technologie de pointe et soins personnalisés pour votre santé oculaire.
+                    </p>
+                    <div class="d-flex gap-3 flex-wrap">
+                        <a href="{{ path('patient_nouveau_rdv') }}" class="btn btn-primary-custom">
+                            <i class="bi bi-calendar-plus me-2"></i>
+                            Prendre rendez-vous
+                        </a>
+                       <a href="{{ path('app_services') }}" class="btn btn-outline-custom">
+                        Nos services
+                         </a>
+                    </div>
+                </div>
+                <div class="col-lg-5 text-center mt-5 mt-lg-0">
+                    <div class="hero-image-container">
+                        <div class="hero-slide active" style="background-image: url('{{ asset('images/images.jpeg') }}');"></div>
+                    </div>
+                </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3 col-6">
+                    <div class="stat-item">
+                        <div class="stat-number">15+</div>
+                        <div class="stat-label">Années d'expérience</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="stat-item">
+                        <div class="stat-number">5000+</div>
+                        <div class="stat-label">Patients satisfaits</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="stat-item">
+                        <div class="stat-number">98%</div>
+                        <div class="stat-label">Taux de satisfaction</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="stat-item">
+                        <div class="stat-number">24/7</div>
+                        <div class="stat-label">Urgences disponibles</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services-section">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title">Nos Services</h2>
+                <p class="section-subtitle">Des soins ophtalmologiques complets pour toute la famille</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="bi bi-eye"></i>
+                        </div>
+                        <h4>Consultation Générale</h4>
+                        <p class="text-muted">Examen de routine des yeux</p>
+                        
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="bi bi-eyeglasses"></i>
+                        </div>
+                        <h4>Contrôle annuel</h4>
+                        <p class="text-muted">Bilan de santé oculaire annuel</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="bi bi-activity"></i>
+                        </div>
+                        <h4>Diagnostic spécialisé</h4>
+                        <p class="text-muted">Examen approfondi pour pathologies</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="bi bi-shield-check"></i>
+                        </div>
+                        <h4>Examen de la vue</h4>
+                        <p class="text-muted">Test d'acuité visuelle complet</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="bi bi-bezier2"></i>
+                        </div>
+                        <h4>Suivi post-opératoire</h4>
+                        <p class="text-muted">Contrôle après intervention chirurgicale</p>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="why-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-4 mb-lg-0">
+                    <h2 class="section-title">Pourquoi nous choisir ?</h2>
+                    <p class="section-subtitle">Un engagement total pour votre santé visuelle</p>
+                    
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="bi bi-award"></i>
+                        </div>
+                        <h5>Expertise Reconnue</h5>
+                        <p class="text-muted mb-0">Plus de 15 ans d'expérience en ophtalmologie avec des médecins certifiés</p>
+                    </div>
+                    
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="bi bi-cpu"></i>
+                        </div>
+                        <h5>Équipement de Pointe</h5>
+                        <p class="text-muted mb-0">Technologies modernes pour des diagnostics précis et des traitements efficaces</p>
+                    </div>
+                    
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="bi bi-heart"></i>
+                        </div>
+                        <h5>Soins Personnalisés</h5>
+                        <p class="text-muted mb-0">Une approche humaine et attentive pour chaque patient</p>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div style="border-radius: 30px; overflow: hidden; box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);">
+                        <img src="{{ asset('images/image2.arw') }}" alt="Cabinet" style="width: 100%; height: 400px; object-fit: cover;">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section id="equipe" class="team-section">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title">Notre Équipe</h2>
+                <p class="section-subtitle">Des professionnels dévoués à votre service</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="doctor-card">
+                        <div class="doctor-image">
+                            <i class="bi bi-person-circle"></i>
+                        </div>
+                        <div class="doctor-info">
+                            <h4>Dr. Mohamed Ben Ali</h4>
+                            <p class="text-primary mb-2">Ophtalmologue</p>
+                            <p class="text-muted small mb-3">Spécialiste en chirurgie de la cataracte et correction laser</p>
+                            <div>
+                                <span class="badge bg-light text-dark me-1">15 ans d'expérience</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="doctor-card">
+                        <div class="doctor-image">
+                            <i class="bi bi-person-circle"></i>
+                        </div>
+                        <div class="doctor-info">
+                            <h4>Dr. Leila Trabelsi</h4>
+                            <p class="text-primary mb-2">Ophtalmologue</p>
+                            <p class="text-muted small mb-3">Experte en rétine et traitement du glaucome</p>
+                            <div>
+                                <span class="badge bg-light text-dark me-1">12 ans d'expérience</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="doctor-card">
+                        <div class="doctor-image">
+                            <i class="bi bi-person-circle"></i>
+                        </div>
+                        <div class="doctor-info">
+                            <h4>Dr. Karim Gharbi</h4>
+                            <p class="text-primary mb-2">Ophtalmologue</p>
+                            <p class="text-muted small mb-3">Spécialiste en ophtalmologie pédiatrique</p>
+                            <div>
+                                <span class="badge bg-light text-dark me-1">10 ans d'expérience</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title">Contactez-nous</h2>
+                <p class="section-subtitle">Nous sommes là pour répondre à toutes vos questions</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="bi bi-geo-alt-fill"></i>
+                        </div>
+                        <h5>Adresse</h5>
+                        <p class="text-muted">Avenue Habib Bourguiba<br>Tunis 1000, Tunisie</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="bi bi-telephone-fill"></i>
+                        </div>
+                        <h5>Téléphone</h5>
+                        <p class="text-muted">+216 71 123 456<br>+216 98 765 432</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="bi bi-envelope-fill"></i>
+                        </div>
+                        <h5>Email</h5>
+                        <p class="text-muted">contact@ophtalmo.tn<br>info@ophtalmo.tn</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-5">
+                <h4 class="mb-4">Horaires d'ouverture</h4>
+                <div class="row justify-content-center">
+                    <div class="col-md-6">
+                        <div class="p-4" style="background: #f8fafc; border-radius: 15px;">
+                            <p class="mb-2"><strong>Lundi - Vendredi:</strong> 8h00 - 18h00</p>
+                            <p class="mb-2"><strong>Samedi:</strong> 9h00 - 14h00</p>
+                            <p class="mb-0"><strong>Dimanche:</strong> Fermé</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4 mb-md-0">
+                    <h5>
+                        <i class="bi bi-eye-fill me-2"></i>
+                        Cabinet Ophtalmologie
+                    </h5>
+                    <p class="footer-starter">
+                        Votre santé visuelle est notre priorité. Des soins experts dans un environnement moderne et accueillant.
+                    </p>
+                    <div class="mt-3">
+                        <a href="https://www.facebook.com" class="social-icon"><i class="bi bi-facebook"></i></a>
+                        <a href="https://www.instagram.com" class="social-icon"><i class="bi bi-instagram"></i></a>
+                        <a href="https://www.linkedin.com" class="social-icon"><i class="bi bi-linkedin"></i></a>
+                        <a href="https://x.com" class="social-icon"><i class="bi bi-twitter"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-2 mb-4 mb-md-0">
+                    <h5>Navigation</h5>
+                    <a href="#accueil" class="footer-link">Accueil</a>
+                    <a href="#services" class="footer-link">Services</a>
+                    <a href="#equipe" class="footer-link">Notre Équipe</a>
+                    <a href="#contact" class="footer-link">Contact</a>
+                </div>
+                <div class="col-md-3 mb-4 mb-md-0">
+                    <h5>Services</h5>
+                    <a href="#" class="footer-link">Consultation</a>
+                    <a href="#" class="footer-link">Chirurgie Laser</a>
+                    <a href="#" class="footer-link">Traitement Cataracte</a>
+                    <a href="#" class="footer-link">Urgences</a>
+                </div>
+                <div class="col-md-3">
+                    <h5>Contact</h5>
+                    <p class="footer-starter small mb-2">
+                        <i class="bi bi-geo-alt me-2"></i>
+                        Avenue Habib Bourguiba, Tunis
+                    </p>
+                    <p class="footer-starter small mb-2">
+                        <i class="bi bi-telephone me-2"></i>
+                        +216 71 123 456
+                    </p>
+                    <p class="footer-starter small mb-2">
+                        <i class="bi bi-envelope me-2"></i>
+                        contact@ophtalmo.tn
+                    </p>
+                </div>
+            </div>
+            <hr style="border-color: rgba(10, 5, 5, 0.91); margin: 40px 0 20px;">
+            <div class="text-center footer-starter">
+                <p class="mb-0">&copy; 2024 Cabinet d'Ophtalmologie. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Hero Image Slider
+        let currentImageIndex = 0;
+        const images = document.querySelectorAll('.hero-image');
+        
+        function changeImage() {
+            images[currentImageIndex].classList.remove('active');
+            currentImageIndex = (currentImageIndex + 1) % images.length;
+            images[currentImageIndex].classList.add('active');
+        }
+        
+        // Change image every 3 seconds
+        setInterval(changeImage, 3000);
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Navbar background on scroll
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar-custom');
+            if (window.scrollY > 50) {
+                navbar.style.boxShadow = '0 2px 30px rgba(0, 0, 0, 0.15)';
+            } else {
+                navbar.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.08)';
+            }
+        });
+    </script>
+</body>
+</html>

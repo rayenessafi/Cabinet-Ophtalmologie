@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Cabinet Médical</title>
+  <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+</head>
+<body>
+  <header>
+    <h1>Tableau de Bord - Cabinet Médical</h1>
+  </header>
+
+  <nav class="sidebar">
+    <ul>
+      <li><a href="{{ path('dashboard_home') }}" class="active">Accueil</a></li>
+      <li><a href="{{ path('dashboard_patients') }}">Patients</a></li>
+      <li><a href="{{ path('dashboard_rendezvous') }}">Rendez-vous</a></li>
+      <li><a href="{{ path('dashboard_finances') }}">Finances</a></li>
+      <li><a href="{{ path('dashboard_rapports') }}">Rapports</a></li>
+      <li><a href="{{ path('dashboard_parametres') }}">Paramètres</a></li>
+    </ul>
+  </nav>
+
+  <main class="content">
+    <section class="cards">
+      <div class="card">
+        <h3>Consultations du jour</h3>
+        <p>{{ consultationsJour }}</p>
+      </div>
+      <div class="card">
+        <h3>Nouveaux patients</h3>
+        <p>{{ nouveauxPatients }}</p>
+      </div>
+      <div class="card">
+        <h3>Revenus du mois (€)</h3>
+        <p>{{ revenusMois }}</p>
+      </div>
+      <div class="card">
+        <h3>Taux de satisfaction</h3>
+        <p>{{ tauxSatisfaction }}%</p>
+      </div>
+    </section>
+
+    <section class="charts">
+      <canvas id="chartActivity"></canvas>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    const ctx = document.getElementById('chartActivity').getContext('2d');
+    const chartActivity = new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: {{ labels|json_encode|raw }},
+        datasets: [{
+          label: 'Consultations',
+          data: {{ dataConsultations|json_encode|raw }},
+          borderColor: '#44bd32',
+          backgroundColor: 'rgba(68, 189, 50, 0.2)',
+          fill: true,
+          tension: 0.3
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: { display: true },
+          title: {
+            display: true,
+            text: 'Activité Hebdomadaire'
+          }
+        }
+      }
+    });
+  </script>
+</body>
+</html>

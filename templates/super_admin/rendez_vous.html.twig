@@ -1,0 +1,76 @@
+{% extends 'super_admin/layout.html.twig' %}
+
+{% block title %}Rendez-vous - Super Admin{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4" style="margin-top: 50px;">
+    <div>
+        <h1 class="mb-1">Tous les rendez-vous</h1>
+        <p class="text-muted mb-0">Gestion complète des rendez-vous</p>
+    </div>
+</div>
+
+<div class="card table-card">
+    <div class="card-body">
+        {% if rendezVous|length > 0 %}
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Heure</th>
+                            <th>Patient</th>
+                            <th>Service</th>
+                            <th>Durée</th>
+                            <th>Notes</th>
+                            <th>Statut</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for rdv in rendezVous %}
+                            <tr>
+                                <td>{{ rdv.dateRdv|date('d/m/Y') }}</td>
+                                <td>{{ rdv.heureRdv|date('H:i') }}</td>
+                                <td>{{ rdv.patient.prenom }} {{ rdv.patient.nom }}</td>
+                                <td>{{ rdv.service.nom }}</td>
+                                <td>{{ rdv.service.dureeMinutes }} min</td>
+                                <td>{{ rdv.notes }}</td>
+                                <td>
+                                    {% if rdv.statut == 'en_attente' %}
+                                        <span class="badge bg-warning">En attente</span>
+                                    {% elseif rdv.statut == 'confirmé' %}
+                                        <span class="badge bg-success">Confirmé</span>
+                                    {% elseif rdv.statut == 'annulé' %}
+                                        <span class="badge bg-danger">Annulé</span>
+                                    {% else %}
+                                        <span class="badge bg-secondary">Terminé</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <div class="btn-group btn-group-sm">
+                                        <a href="{{ path('super_admin_confirmer_rdv', {id: rdv.id}) }}"
+                                           class="btn btn-success">
+                                            <i class="bi bi-check"></i>
+                                        </a>
+                                        <a href="{{ path('super_admin_annuler_rdv', {id: rdv.id}) }}"
+                                           class="btn btn-danger"
+                                           onclick="return confirm('Annuler ce rendez-vous ?')">
+                                            <i class="bi bi-x"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="text-center text-muted py-5">
+                <i class="bi bi-calendar-x fs-1"></i>
+                <p class="mt-3">Aucun rendez-vous trouvé</p>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

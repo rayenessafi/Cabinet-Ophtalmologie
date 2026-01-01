@@ -1,0 +1,71 @@
+{# templates/super_admin/parametres.html.twig #}
+{% extends 'base.html.twig' %}
+
+{% block title %}Paramètres - Super Admin{% endblock %}
+
+{% block body %}
+<div class="container-fluid">
+    <div class="row">
+        {% include 'components/sidebar.html.twig' %}
+        
+        <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4" style="margin-right: 10%; margin-top: 50px;">
+            <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                <h1 class="h2">Paramètres du Cabinet</h1>
+                <div class="btn-toolbar mb-2 mb-md-0">
+                    <a href="{{ path('super_admin_dashboard') }}" class="btn btn-secondary">
+                        <i class="bi bi-arrow-left"></i> Retour
+                    </a>
+                </div>
+            </div>
+
+            {{ form_start(form) }}
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="card mb-4 shadow-sm">
+                        <div class="card-header bg-primary text-white">
+                            <h5 class="mb-0"><i class="bi bi-gear-fill me-2"></i>Paramètres généraux</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="mb-3">
+                                {{ form_row(form.nomCabinet) }}
+                            </div>
+                            <div class="mb-3">
+                                {{ form_row(form.adresse) }}
+                            </div>
+                            <div class="mb-3">
+                                {{ form_row(form.telephone) }}
+                            </div>
+                            <div class="mb-3">
+                                {{ form_row(form.emailContact) }}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="card mb-4 shadow-sm">
+                        <div class="card-header bg-dark text-white">
+                            <h5 class="mb-0"><i class="bi bi-clock-fill me-2"></i>Horaires & Réservations</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="mb-3">
+                                {{ form_row(form.horaires) }}
+                            </div>
+                            <hr>
+                            <div class="form-check form-switch mb-3">
+                                {{ form_widget(form.priseRdvEnLigne) }}
+                                {{ form_label(form.priseRdvEnLigne) }}
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-success w-100 btn-lg shadow">
+                        <i class="bi bi-save me-2"></i>Enregistrer les modifications
+                    </button>
+                </div>
+            </div>
+            {{ form_end(form) }}
+        </main>
+    </div>
+</div>
+{% endblock %}

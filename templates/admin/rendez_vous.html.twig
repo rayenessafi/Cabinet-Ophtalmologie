@@ -1,0 +1,62 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Rendez-vous{% endblock %}
+
+{% block body %}
+<div class="container mt-5">
+    <h1 class="mb-4">Gestion des rendez-vous</h1>
+
+    <table class="table table-hover">
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Heure</th>
+                <th>Patient</th>
+                <th>Service</th>
+                <th>Statut</th>
+                <th class="text-center">Notes</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for rdv in rendezVous %}
+            <tr>
+                <td>{{ rdv.dateRdv|date('d/m/Y') }}</td>
+                <td>{{ rdv.heureRdv|date('H:i') }}</td>
+                <td>{{ rdv.patient.prenom }} {{ rdv.patient.nom }}</td>
+                <td>{{ rdv.service.nom }}</td>
+                <td>{{ rdv.statut }}</td>
+                <td>{{ rdv.notes }}</td>
+                <td class="text-center">
+
+                    {# 👁 Consulter #}
+                    <a href="{{ path('admin_rdv_consulter', {id: rdv.id}) }}"
+                       class="btn btn-info btn-sm">
+                        👁
+                    </a>
+
+                    {# ✏ Modifier #}
+                    <a href="{{ path('admin_rdv_edit', {id: rdv.id}) }}"
+                       class="btn btn-warning btn-sm">
+                        ✏
+                    </a>
+
+                    {# 🗑 Supprimer #}
+                    <form method="post"
+                          action="{{ path('admin_rdv_supprimer', {id: rdv.id}) }}"
+                          style="display:inline"
+                          onsubmit="return confirm('Supprimer ce rendez-vous ?')">
+
+                        <input type="hidden" name="_token"
+                               value="{{ csrf_token('delete_rdv_' ~ rdv.id) }}">
+
+                        <button class="btn btn-danger btn-sm">🗑</button>
+                    </form>
+
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
+

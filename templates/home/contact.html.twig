@@ -1,0 +1,166 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Contact - Cabinet d'Ophtalmologie{% endblock %}
+
+{% block body %}
+<div style="background: #f1f5f9; min-height: 100vh; padding-top: 80px;">
+    <!-- En-tête -->
+    <div style="background: linear-gradient(135deg, #1e3a8a 0%, #312e81 100%); color: white; padding: 60px 0 40px;">
+        <div class="container">
+            <h1 style="font-size: 2.5rem; font-weight: 700; margin-bottom: 1rem;">Contactez-nous</h1>
+            <p style="font-size: 1.1rem; opacity: 0.9;">Nous sommes à votre écoute pour toute question ou rendez-vous</p>
+        </div>
+    </div>
+
+    <div class="container" style="padding: 60px 0;">
+        <div class="row g-4">
+            <!-- Informations de contact -->
+            <div class="col-lg-4">
+                <!-- Téléphone -->
+                <div class="card" style="border: none; border-radius: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); margin-bottom: 24px;">
+                    <div class="card-body p-4">
+                        <div style="width: 60px; height: 60px; background: linear-gradient(135deg, #1e3a8a, #312e81); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.8rem; margin-bottom: 16px;">
+                            <i class="bi bi-telephone"></i>
+                        </div>
+                        <h5 style="font-weight: 600; margin-bottom: 8px;">Téléphone</h5>
+                        <p style="color: #64748b; margin: 0;">
+                            <a href="tel:+21698123456" style="color: #1e3a8a; text-decoration: none;">
+                                +216 98 123 456
+                            </a>
+                        </p>
+                        <p style="color: #94a3b8; font-size: 0.875rem; margin-top: 8px;">Disponible du lundi au samedi</p>
+                    </div>
+                </div>
+
+                <!-- Email -->
+                <div class="card" style="border: none; border-radius: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); margin-bottom: 24px;">
+                    <div class="card-body p-4">
+                        <div style="width: 60px; height: 60px; background: linear-gradient(135deg, #1e3a8a, #312e81); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.8rem; margin-bottom: 16px;">
+                            <i class="bi bi-envelope"></i>
+                        </div>
+                        <h5 style="font-weight: 600; margin-bottom: 8px;">Email</h5>
+                        <p style="color: #64748b; margin: 0;">
+                            <a href="mailto:contact@cabinet-ophtalmo.tn" style="color: #1e3a8a; text-decoration: none;">
+                                contact@cabinet-ophtalmo.tn
+                            </a>
+                        </p>
+                        <p style="color: #94a3b8; font-size: 0.875rem; margin-top: 8px;">Réponse sous 24h</p>
+                    </div>
+                </div>
+
+                <!-- Adresse -->
+                <div class="card" style="border: none; border-radius: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+                    <div class="card-body p-4">
+                        <div style="width: 60px; height: 60px; background: linear-gradient(135deg, #1e3a8a, #312e81); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.8rem; margin-bottom: 16px;">
+                            <i class="bi bi-geo-alt"></i>
+                        </div>
+                        <h5 style="font-weight: 600; margin-bottom: 8px;">Adresse</h5>
+                        <p style="color: #64748b; margin: 0;">
+                            Rue de la Paix, 2000<br>
+                            Tunis, Tunisie
+                        </p>
+                        <p style="color: #94a3b8; font-size: 0.875rem; margin-top: 8px;">Centre médical moderne</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Formulaire de contact -->
+            <div class="col-lg-8">
+                <div class="card" style="border: none; border-radius: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+                    <div class="card-body p-4">
+                        <h3 style="font-size: 1.5rem; font-weight: 600; margin-bottom: 24px;">Envoyez-nous un message</h3>
+                        <form method="POST" action="{{ path('app_contact') }}">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label style="display: block; margin-bottom: 8px; font-weight: 500; color: #1e3a8a;">Nom complet</label>
+                                    <input type="text" name="nom" class="form-control" placeholder="Votre nom" required style="border-radius: 8px; border: 1px solid #e2e8f0;">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label style="display: block; margin-bottom: 8px; font-weight: 500; color: #1e3a8a;">Email</label>
+                                    <input type="email" name="email" class="form-control" placeholder="votre.email@exemple.com" required style="border-radius: 8px; border: 1px solid #e2e8f0;">
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label style="display: block; margin-bottom: 8px; font-weight: 500; color: #1e3a8a;">Sujet</label>
+                                <select name="sujet" class="form-control" required style="border-radius: 8px; border: 1px solid #e2e8f0;">
+                                    <option value="">-- Sélectionnez un sujet --</option>
+                                    <option value="Demande de rendez-vous">Demande de rendez-vous</option>
+                                    <option value="Question générale">Question générale</option>
+                                    <option value="Réclamation">Réclamation</option>
+                                    <option value="Autre">Autre</option>
+                                </select>
+                            </div>
+
+                            <div class="mb-4">
+                                <label style="display: block; margin-bottom: 8px; font-weight: 500; color: #1e3a8a;">Message</label>
+                                <textarea name="message" class="form-control" rows="5" placeholder="Votre message..." required style="border-radius: 8px; border: 1px solid #e2e8f0; resize: vertical;"></textarea>
+                            </div>
+
+                            <button type="submit" class="btn" style="background: linear-gradient(135deg, #1e3a8a 0%, #312e81 100%); color: white; padding: 12px 32px; border-radius: 8px; border: none; font-weight: 600; cursor: pointer; transition: all 0.3s;">
+                                <i class="bi bi-send me-2"></i>Envoyer le message
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Horaires d'ouverture -->
+        <div class="row g-4" style="margin-top: 60px;">
+            <div class="col-lg-6">
+                <div class="card" style="border: none; border-radius: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+                    <div class="card-body p-4">
+                        <h4 style="font-weight: 600; margin-bottom: 20px;">
+                            <i class="bi bi-clock me-2" style="color: #1e3a8a;"></i>Horaires d'ouverture
+                        </h4>
+                        <div style="display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid #e2e8f0;">
+                            <span style="font-weight: 500;">Lundi - Vendredi</span>
+                            <span style="color: #64748b;">08:00 - 19:00</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid #e2e8f0;">
+                            <span style="font-weight: 500;">Samedi</span>
+                            <span style="color: #64748b;">09:00 - 13:00</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; padding: 12px 0;">
+                            <span style="font-weight: 500;">Dimanche</span>
+                            <span style="color: #dc2626; font-weight: 600;">Fermé</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="card" style="border: none; border-radius: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+                    <div class="card-body p-4">
+                        <h4 style="font-weight: 600; margin-bottom: 20px;">
+                            <i class="bi bi-info-circle me-2" style="color: #1e3a8a;"></i>Informations utiles
+                        </h4>
+                        <ul style="list-style: none; padding: 0; margin: 0;">
+                            <li style="padding: 8px 0; border-bottom: 1px solid #e2e8f0;">
+                                <span style="color: #475569;">✓ Parking gratuit disponible</span>
+                            </li>
+                            <li style="padding: 8px 0; border-bottom: 1px solid #e2e8f0;">
+                                <span style="color: #475569;">✓ Accès PMR</span>
+                            </li>
+                            <li style="padding: 8px 0; border-bottom: 1px solid #e2e8f0;">
+                                <span style="color: #475569;">✓ Paiement par carte et espèces</span>
+                            </li>
+                            <li style="padding: 8px 0;">
+                                <span style="color: #475569;">✓ Urgences 24h/7</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bouton de retour -->
+    <div style="text-align: center; padding: 40px 0;">
+        <a href="{{ path('app_home') }}" class="btn" style="background: #f1f5f9; color: #1e3a8a; padding: 12px 32px; border-radius: 8px; border: 1px solid #e2e8f0; text-decoration: none; font-weight: 600; transition: all 0.3s;">
+            <i class="bi bi-arrow-left me-2"></i>Retour à l'accueil
+        </a>
+    </div>
+</div>
+{% endblock %}

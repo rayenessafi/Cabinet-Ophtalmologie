@@ -1,0 +1,58 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier rendez-vous{% endblock %}
+
+{% block body %}
+<div class="row" style="margin-right: 10%; margin-top: 50px;">
+    {# SIDEBAR #}
+    <div class="col-md-2 sidebar bg-light">
+        {% include 'components/sidebar.html.twig' %}
+    </div>
+
+    {# CONTENU #}
+    <div class="col-md-10 offset-md-2 mt-4">
+        <h2 class="mb-4">Modifier le rendez-vous #{{ rdv.id }}</h2>
+
+        <div class="card shadow-sm">
+            <div class="card-body">
+                {# Information sur le patient (Non modifiable dans ce formulaire) #}
+                <div class="alert alert-info">
+                    <strong>Patient :</strong> {{ rdv.patient.prenom }} {{ rdv.patient.nom }} [cite: 2]
+                </div>
+
+                {{ form_start(form) }} 
+
+                <div class="row">
+                    <div class="col-md-6">
+                        {{ form_row(form.dateRdv) }} 
+                    </div>
+                    <div class="col-md-6">
+                        {{ form_row(form.heureRdv) }} 
+                    </div>
+                </div>
+
+                {# Le champ service affichera automatiquement la liste (Consultation, Examen, etc.) #}
+                <div class="mb-3">
+                    {{ form_label(form.service) }}
+                    {{ form_widget(form.service) }}
+                    {{ form_errors(form.service) }}
+                </div>
+
+                {{ form_row(form.notes) }} 
+
+                <div class="mt-4">
+                    <button type="submit" class="btn btn-success">
+                        💾 Enregistrer les modifications
+                    </button>
+
+                    <a href="{{ path('admin_rdv') }}" class="btn btn-secondary">
+                        Annuler
+                    </a>
+                </div>
+
+                {{ form_end(form) }} 
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

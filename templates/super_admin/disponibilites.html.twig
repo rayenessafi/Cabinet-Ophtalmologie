@@ -1,0 +1,221 @@
+{# mon-projet/templates/super_admin/disponibilites.html.twig #}
+{% extends 'base.html.twig' %}
+
+{% block title %}Mes disponibilités - Médecin{% endblock %}
+
+{% block body %}
+<div class="container-fluid">
+    <div class="row">
+        {% include 'components/sidebar.html.twig' %}
+        
+        <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4" style="margin-left: 40px; margin-top: 40px;">
+            <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                <h1 class="h2">Mes disponibilités</h1>
+                <div class="btn-toolbar mb-2 mb-md-0">
+                    <a href="{{ path('super_admin_nouvelle_disponibilite') }}" class="btn btn-primary">
+                        <i class="bi bi-plus-circle"></i> Nouvelle disponibilité
+                    </a>
+                </div>
+            </div>
+
+            <!-- Semaine type -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0">Ma semaine type</h5>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-bordered">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Jour</th>
+                                    <th>Matin</th>
+                                    <th>Après-midi</th>
+                                    <th>Statut</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% set jours = {
+                                    1: 'Lundi',
+                                    2: 'Mardi', 
+                                    3: 'Mercredi',
+                                    4: 'Jeudi',
+                                    5: 'Vendredi',
+                                    6: 'Samedi',
+                                    7: 'Dimanche'
+                                } %}
+                                
+                                {% for jourNum, jourNom in jours %}
+                                    <tr>
+                                        <td><strong>{{ jourNom }}</strong></td>
+                                        <td>
+                                            {% if dispoParJour[jourNum] is defined %}
+                                                {% set matinDispos = dispoParJour[jourNum]|filter(d => d.heureDebut|date('H:i') < '13:00') %}
+                                                {% for dispo in matinDispos %}
+                                                    {{ dispo.heureDebut|date('H:i') }} - {{ dispo.heureFin|date('H:i') }}
+                                                    {% if not dispo.isActive %}<span class="badge bg-danger">Inactif</span>{% endif %}
+                                                    <br>
+                                                {% else %}
+                                                    <span class="text-muted">Non défini</span>
+                                                {% endfor %}
+                                            {% else %}
+                                                <span class="text-muted">Non défini</span>
+                                            {% endif %}
+                                        </td>
+                                        <td>
+                                            {% if dispoParJour[jourNum] is defined %}
+                                                {% set apresMidiDispos = dispoParJour[jourNum]|filter(d => d.heureDebut|date('H:i') >= '13:00') %}
+                                                {% for dispo in apresMidiDispos %}
+                                                    {{ dispo.heureDebut|date('H:i') }} - {{ dispo.heureFin|date('H:i') }}
+                                                    {% if not dispo.isActive %}<span class="badge bg-danger">Inactif</span>{% endif %}
+                                                    <br>
+                                                {% else %}
+                                                    <span class="text-muted">Non défini</span>
+                                                {% endfor %}
+                                            {% else %}
+                                                <span class="text-muted">Non défini</span>
+                                            {% endif %}
+                                        </td>
+                                        <td>
+                                            {% if dispoParJour[jourNum] is defined %}
+                                                {% set activeCount = 0 %}
+                                                {% for dispo in dispoParJour[jourNum] %}
+                                                    {% if dispo.isActive %}
+                                                        {% set activeCount = activeCount + 1 %}
+                                                    {% endif %}
+                                                {% endfor %}
+                                                
+                                                {% if activeCount > 0 %}
+                                                    <span class="badge bg-success">Disponible</span>
+                                                {% else %}
+                                                    <span class="badge bg-danger">Indisponible</span>
+                                                {% endif %}
+                                            {% else %}
+                                                <span class="badge bg-secondary">Non défini</span>
+                                            {% endif %}
+                                        </td>
+                                        <td>
+                                            {% if dispoParJour[jourNum] is defined %}
+                                                <div class="btn-group btn-group-sm">
+                                                    {% for dispo in dispoParJour[jourNum] %}
+                                                        <a href="{{ path('super_admin_editer_disponibilite', {'id': dispo.id}) }}" 
+                                                           class="btn btn-warning" title="Modifier">
+                                                            <i class="bi bi-pencil"></i>
+                                                        </a>
+                                                    {% endfor %}
+                                                </div>
+                                            {% endif %}
+                                            <a href="{{ path('super_admin_nouvelle_disponibilite') }}?jour={{ jourNum }}" 
+                                               class="btn btn-sm btn-outline-primary" title="Ajouter">
+                                                <i class="bi bi-plus"></i>
+                                            </a>
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Liste détaillée -->
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Toutes mes disponibilités</h5>
+                </div>
+                <div class="card-body">
+                    {% if disponibilites|length > 0 %}
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Jour</th>
+                                        <th>Période</th>
+                                        <th>Heure début</th>
+                                        <th>Heure fin</th>
+                                        <th>Durée</th>
+                                        <th>Statut</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for dispo in disponibilites %}
+                                        <tr>
+                                            <td>
+                                                {% set jourNoms = {
+                                                    1: 'Lundi',
+                                                    2: 'Mardi', 
+                                                    3: 'Mercredi',
+                                                    4: 'Jeudi',
+                                                    5: 'Vendredi',
+                                                    6: 'Samedi',
+                                                    7: 'Dimanche'
+                                                } %}
+                                                {{ jourNoms[dispo.jourSemaine] }}
+                                            </td>
+                                            <td>
+                                                {% if dispo.heureDebut|date('H:i') < '13:00' %}
+                                                    <span class="badge bg-info">Matin</span>
+                                                {% else %}
+                                                    <span class="badge bg-warning">Après-midi</span>
+                                                {% endif %}
+                                            </td>
+                                            <td>{{ dispo.heureDebut|date('H:i') }}</td>
+                                            <td>{{ dispo.heureFin|date('H:i') }}</td>
+                                            <td>
+                                                {% set diff = dispo.heureFin.diff(dispo.heureDebut) %}
+                                                {{ diff.h + (diff.i / 60) }}h
+                                            </td>
+                                            <td>
+                                                {% if dispo.isActive %}
+                                                    <span class="badge bg-success">Actif</span>
+                                                {% else %}
+                                                    <span class="badge bg-danger">Inactif</span>
+                                                {% endif %}
+                                            </td>
+                                            <td>
+                                                <div class="btn-group btn-group-sm">
+                                                    <a href="{{ path('super_admin_editer_disponibilite', {'id': dispo.id}) }}" 
+                                                       class="btn btn-warning" title="Modifier">
+                                                        <i class="bi bi-pencil"></i>
+                                                    </a>
+                                                    <a href="{{ path('super_admin_supprimer_disponibilite', {'id': dispo.id}) }}" 
+                                                       class="btn btn-danger btn-delete" title="Supprimer"
+                                                       onclick="return confirm('Supprimer cette disponibilité ?');">
+                                                        <i class="bi bi-trash"></i>
+                                                    </a>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    {% else %}
+                        <div class="text-center py-5">
+                            <i class="bi bi-clock fs-1 text-muted"></i>
+                            <h4 class="mt-3">Aucune disponibilité définie</h4>
+                            <p class="text-muted">Définissez vos disponibilités pour permettre aux patients de prendre rendez-vous.</p>
+                            <a href="{{ path('super_admin_nouvelle_disponibilite') }}" class="btn btn-primary">
+                                <i class="bi bi-plus-circle"></i> Ajouter une disponibilité
+                            </a>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Informations -->
+            <div class="alert alert-info mt-4">
+                <h5><i class="bi bi-info-circle"></i> Comment gérer vos disponibilités</h5>
+                <ul class="mb-0">
+                    <li>Définissez vos horaires de travail pour chaque jour de la semaine</li>
+                    <li>Vous pouvez avoir plusieurs créneaux par jour (ex: matin et après-midi)</li>
+                    <li>Les disponibilités "inactives" ne seront pas proposées aux patients</li>
+                    <li>Pensez à mettre à jour vos disponibilités en cas d'absence ou de congé</li>
+                </ul>
+            </div>
+        </main>
+    </div>
+</div>
+{% endblock %}

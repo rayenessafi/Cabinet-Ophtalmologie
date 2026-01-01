@@ -1,0 +1,40 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Consulter rendez-vous{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+    <h2 class="mb-4">Détails du rendez-vous</h2>
+
+    <table class="table table-bordered">
+        <tr>
+            <th>ID</th>
+            <td>{{ rdv.id }}</td>
+        </tr>
+        <tr>
+            <th>Patient</th>
+            <td>{{ rdv.patient.prenom }} {{ rdv.patient.nom }}</td>
+        </tr>
+        <tr>
+            <th>Service</th>
+            <td>{{ rdv.service.nom }}</td>
+        </tr>
+        <tr>
+            <th>Date</th>
+            <td>{{ rdv.dateRdv|date('d/m/Y') }}</td>
+        </tr>
+        <tr>
+            <th>Heure</th>
+            <td>{{ rdv.heureRdv|date('H:i') }}</td>
+        </tr>
+        <tr>
+            <th>Statut</th>
+            <td>{{ rdv.statut }}</td>
+        </tr>
+    </table>
+
+    <a href="{{ path('admin_rdv') }}" class="btn btn-secondary">
+        ⬅ Retour
+    </a>
+</div>
+{% endblock %}

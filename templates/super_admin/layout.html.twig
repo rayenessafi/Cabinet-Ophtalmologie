@@ -1,0 +1,83 @@
+{% extends 'base.html.twig' %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    {# 👉 CSS DU DASHBOARD (copié UNE SEULE FOIS ici) #}
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --secondary: #475569;
+            --success: #059669;
+            --warning: #d97706;
+            --danger: #dc2626;
+            --info: #0284c7;
+            --purple: #7c3aed;
+        }
+
+        body { background: #f1f5f9; }
+
+        .sidebar {
+            background: white;
+            min-height: calc(100vh - 56px);
+            box-shadow: 2px 0 8px rgba(0,0,0,.05);
+            position: fixed;
+            left: 0;
+            top: 56px;
+            width: 16.66666667%;
+            max-height: calc(100vh - 56px);
+            overflow-y: auto;
+            padding-top: 20px;
+        }
+
+        .sidebar .nav-link {
+            color: #475569;
+            padding: 12px 20px;
+            margin: 4px 8px;
+            border-radius: 10px;
+            transition: .3s;
+            font-weight: 500;
+        }
+
+        .sidebar .nav-link.active,
+        .sidebar .nav-link:hover {
+            background: linear-gradient(135deg, #1e3a8a, #312e81);
+            color: white;
+        }
+
+        .table-card {
+            border-radius: 16px;
+            box-shadow: 0 1px 3px rgba(0,0,0,.1);
+            border: none;
+        }
+    </style>
+{% endblock %}
+
+{% block body %}
+<div class="container-fluid">
+    <div class="row">
+
+        <!-- Sidebar -->
+        <div class="col-md-2 p-0">
+            <div class="sidebar">
+                <nav class="nav flex-column py-3">
+                    <a class="nav-link {{ app.request.get('_route') == 'super_admin_dashboard' ? 'active' }}"
+                       href="{{ path('super_admin_dashboard') }}">
+                        <i class="bi bi-speedometer2 me-2"></i> Dashboard
+                    </a>
+
+                    <a class="nav-link {{ app.request.get('_route') starts with 'super_admin_rendez_vous' ? 'active' }}"
+                       href="{{ path('super_admin_rendez_vous') }}">
+                        <i class="bi bi-calendar-check me-2"></i> Rendez-vous
+                    </a>
+                </nav>
+            </div>
+        </div>
+
+        <!-- Main -->
+        <div class="col-md-10 p-4" style="margin-left: 16.66666667%; margin-top: 0;">
+            {% block content %}{% endblock %}
+        </div>
+
+    </div>
+</div>
+{% endblock %}

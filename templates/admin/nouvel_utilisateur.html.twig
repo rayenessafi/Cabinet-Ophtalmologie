@@ -1,0 +1,87 @@
+{# templates/admin/nouvel_utilisateur.html.twig #}
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ user is defined ? 'Modifier' : 'Nouvel' }} utilisateur - Admin{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <style>
+        body { background: #f1f5f9; }
+        .form-card {
+            border: none;
+            border-radius: 16px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+{% endblock %}
+
+{% block body %}
+<div class="container-fluid">
+    <div class="row">
+        {% include 'components/sidebar.html.twig' %}
+        
+        <main class="col-md-9 col-lg-10 p-4" style="margin-left: 16.66666667%; margin-top: 50px;">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h1 class="mb-1">{{ user is defined ? 'Modifier' : 'Nouvel' }} utilisateur</h1>
+                    <p class="text-muted mb-0">{{ user is defined ? 'Modifier les informations' : 'Créer un nouvel utilisateur' }}</p>
+                </div>
+                <a href="{{ path('admin_users') }}" class="btn btn-secondary">
+                    <i class="bi bi-arrow-left me-2"></i>Retour
+                </a>
+            </div>
+
+            <div class="card form-card">
+                <div class="card-body p-4">
+                    {{ form_start(form, {'attr': {'class': 'needs-validation', 'novalidate': ''}}) }}
+                    
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            {{ form_row(form.nom, {'attr': {'class': 'form-control'}}) }}
+                        </div>
+                        <div class="col-md-6">
+                            {{ form_row(form.prenom, {'attr': {'class': 'form-control'}}) }}
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            {{ form_row(form.email, {'attr': {'class': 'form-control'}}) }}
+                        </div>
+                        <div class="col-md-6">
+                            {{ form_row(form.telephone, {'attr': {'class': 'form-control'}}) }}
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            {{ form_row(form.roles, {'attr': {'class': 'form-select'}}) }}
+                        </div>
+                        <div class="col-md-6">
+                            {{ form_row(form.plainPassword, {'attr': {'class': 'form-control'}}) }}
+                            {% if user is defined %}
+                                <small class="form-text text-muted">Laissez vide pour ne pas modifier le mot de passe</small>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-end gap-2">
+                        <a href="{{ path('admin_users') }}" class="btn btn-secondary">Annuler</a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-check-lg me-2"></i>{{ user is defined ? 'Modifier' : 'Créer' }}
+                        </button>
+                    </div>
+
+                    {{ form_end(form) }}
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+{% endblock %}
+
+
+
+
+
+

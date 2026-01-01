@@ -1,0 +1,154 @@
+{# templates/patient/profil.html.twig #}
+{% extends 'base.html.twig' %}
+
+{% block title %}Mon Profil{% endblock %}
+
+{% block body %}
+<div class="container mt-4" style="margin-top: 50px;">
+    <h1 class="mb-4">Mon Profil</h1>
+
+    {# Messages flash #}
+    {% for message in app.flashes('success') %}
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    {% endfor %}
+
+    {% for message in app.flashes('error') %}
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    {% endfor %}
+
+    <div class="row">
+        <div class="col-md-8">
+            {# Formulaire de modification du profil #}
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h3>Informations personnelles</h3>
+                </div>
+                <div class="card-body">
+                    {{ form_start(form) }}
+                        <div class="mb-3">
+                            {{ form_row(form.email) }}
+                            <small class="text-muted">L'email ne peut pas être modifié</small>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                {{ form_row(form.nom) }}
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                {{ form_row(form.prenom) }}
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            {{ form_row(form.telephone) }}
+                        </div>
+
+                        <div class="mb-3">
+                            {{ form_row(form.adresse) }}
+                        </div>
+
+                        {{ form_rest(form) }}
+
+                        <div class="d-flex justify-content-between mt-4">
+                            <a href="{{ path('patient_dashboard') }}" class="btn btn-outline-secondary">
+                                <i class="bi bi-arrow-left"></i> Annuler
+                            </a>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="bi bi-save"></i> Enregistrer les modifications
+                            </button>
+                        </div>
+                    {{ form_end(form) }}
+                </div>
+            </div>
+
+            {# Photo de profil #}
+            <div class="card">
+                <div class="card-header">
+                    <h3>Photo de profil</h3>
+                </div>
+                <div class="card-body">
+                    <div class="text-center mb-4">
+                        {% if user.photo %}
+                            <img src="{{ asset('uploads/profils/' ~ user.photo) }}" alt="Photo de profil" class="rounded-circle" style="width: 150px; height: 150px; object-fit: cover; border: 3px solid #007bff;">
+                        {% else %}
+                            <div style="width: 150px; height: 150px; margin: 0 auto; background: #f0f0f0; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 3px solid #ddd;">
+                                <i class="bi bi-person-fill" style="font-size: 3rem; color: #999;"></i>
+                            </div>
+                        {% endif %}
+                    </div>
+                    
+                    <form method="POST" action="{{ path('patient_upload_photo') }}" enctype="multipart/form-data" class="mb-3">
+                        <div class="mb-3">
+                            <label for="photoFile" class="form-label">Choisir une photo</label>
+                            <input type="file" class="form-control" id="photoFile" name="photo" accept="image/*" required>
+                            <small class="text-muted">Format: JPG, PNG. Taille max: 2MB</small>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">
+                            <i class="bi bi-upload"></i> Télécharger la photo
+                        </button>
+                    </form>
+
+                    {% if user.photo %}
+                        <form method="POST" action="{{ path('patient_delete_photo') }}" style="display:inline;">
+                            <button type="submit" class="btn btn-danger w-100" onclick="return confirm('Êtes-vous sûr de vouloir supprimer votre photo de profil ?');">
+                                <i class="bi bi-trash"></i> Supprimer la photo
+                            </button>
+                        </form>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            {# Informations du compte #}
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h4>Informations du compte</h4>
+                </div>
+                <div class="card-body">
+                    <p><strong>Email :</strong> {{ user.email }}</p>
+                    <p><strong>Rôle :</strong> 
+                        {% if 'ROLE_ADMIN' in user.roles %}
+                            <span class="badge bg-danger">Administrateur</span>
+                        {% elseif 'ROLE_MEDECIN' in user.roles %}
+                            <span class="badge bg-primary">Médecin</span>
+                        {% elseif 'ROLE_PATIENT' in user.roles %}
+                            <span class="badge bg-success">Patient</span>
+                        {% endif %}
+                    </p>
+                    {% if user.createdAt %}
+                        <p><strong>Membre depuis :</strong> {{ user.createdAt|date('d/m/Y') }}</p>
+                    {% endif %}
+                </div>
+            </div>
+
+            {# Sécurité #}
+            <div class="card">
+                <div class="card-header">
+                    <h4>Sécurité</h4>
+                </div>
+                <div class="card-body">
+                    <p class="text-muted mb-3">
+                        <i class="bi bi-shield-lock"></i> Votre compte est protégé
+                    </p>
+                    <p class="text-muted small">
+                        Pour modifier votre mot de passe ou pour toute question de sécurité, veuillez contacter l'administrateur.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-4">
+        <a href="{{ path('patient_dashboard') }}" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left"></i> Retour au tableau de bord
+        </a>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,164 @@
+{# mon-projet/templates/patient/nouveau_rdv.html.twig #}
+{% extends 'base.html.twig' %}
+
+{% block title %}Prendre un rendez-vous{% endblock %}
+
+{% block body %}
+<div class="container-fluid">
+    <div class="row">
+        {% include 'components/sidebar.html.twig' %}
+        
+        <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4" style="margin-right: 10%;margin-top: 50px;">
+            <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                <h1 class="h2">Prendre un rendez-vous</h1>
+                <div class="btn-toolbar mb-2 mb-md-0">
+                    <a href="{{ path('patient_rendez_vous') }}" class="btn btn-secondary">
+                        <i class="bi bi-arrow-left"></i> Retour à mes RDV
+                    </a>
+                </div>
+            </div>
+
+            <!-- Formulaire -->
+            <div class="row">
+                <div class="col-lg-8">
+                    <div class="card">
+                        <div class="card-body">
+                            {{ form_start(form, {'attr': {'class': 'needs-validation', 'novalidate': 'novalidate'}}) }}
+                            
+                            <div class="mb-3">
+                                {{ form_label(form.service) }}
+                                {{ form_widget(form.service) }}
+                                <div class="invalid-feedback">
+                                    {{ form_errors(form.service) }}
+                                </div>
+                                <small class="form-text text-muted">
+                                    Sélectionnez le type de consultation dont vous avez besoin.
+                                </small>
+                            </div>
+                            
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    {{ form_label(form.dateRdv) }}
+                                    {{ form_widget(form.dateRdv) }}
+                                    <div class="invalid-feedback">
+                                        {{ form_errors(form.dateRdv) }}
+                                    </div>
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    {{ form_label(form.heureRdv) }}
+                                    {{ form_widget(form.heureRdv) }}
+                                    <div class="invalid-feedback">
+                                        {{ form_errors(form.heureRdv) }}
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                {{ form_label(form.notes) }}
+                                {{ form_widget(form.notes) }}
+                                <small class="form-text text-muted">
+                                    Décrivez brièvement la raison de votre consultation (optionnel).
+                                </small>
+                            </div>
+                            
+                            <div class="alert alert-info">
+                                <h6><i class="bi bi-info-circle"></i> Informations importantes</h6>
+                                <ul class="mb-0">
+                                    <li>Les rendez-vous doivent être pris au moins 24h à l'avance</li>
+                                    <li>Vous recevrez une confirmation par email</li>
+                                    <li>En cas d'empêchement, merci d'annuler au moins 48h à l'avance</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="mt-4">
+                                <button type="submit" class="btn btn-primary btn-lg">
+                                    <i class="bi bi-check-circle"></i> Confirmer le rendez-vous
+                                </button>
+                                <a href="{{ path('patient_rendez_vous') }}" class="btn btn-secondary">Annuler</a>
+                            </div>
+                            
+                            {{ form_end(form) }}
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Informations sur les services -->
+                <div class="col-lg-4">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="mb-0">Informations des services</h5>
+                        </div>
+                        <div class="card-body">
+                            {% for service in form.service.vars.choices %}
+                                <div class="mb-3 pb-3 border-bottom">
+                                    <h6>{{ service.data.nom }}</h6>
+                                    <p class="text-muted small mb-1">{{ service.data.description }}</p>
+                                    <div class="d-flex justify-content-between">
+                                        <span class="badge bg-secondary">{{ service.data.dureeMinutes }} min</span>
+                                        {% if service.data.prix %}
+                                            <span class="badge bg-success">{{ service.data.prix }} DT</span>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    
+                    <!-- Disponibilités du médecin -->
+                    <div class="card mt-3">
+                        <div class="card-body">
+                            <h5>Horaires d'ouverture</h5>
+                            <ul class="list-unstyled">
+                                <li><strong>Lundi - Vendredi:</strong> 8h00 - 19h00</li>
+                                <li><strong>Samedi:</strong> 9h00 - 13h00</li>
+                                <li><strong>Dimanche:</strong> Fermé</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+
+{% block javascripts %}
+<script>
+    // Initialisation du datepicker
+    document.addEventListener('DOMContentLoaded', function() {
+        const dateInput = document.getElementById('{{ form.dateRdv.vars.id }}');
+        const timeSelect = document.getElementById('{{ form.heureRdv.vars.id }}_hour');
+        
+        // Désactiver les dates passées
+        const today = new Date().toISOString().split('T')[0];
+        dateInput.min = today;
+        
+        // Désactiver les week-ends
+        dateInput.addEventListener('change', function() {
+            const selectedDate = new Date(this.value);
+            const day = selectedDate.getDay();
+            
+            if (day === 0 || day === 6) { // Dimanche (0) ou Samedi (6)
+                alert('Le cabinet est fermé le week-end. Veuillez choisir un jour ouvré.');
+                this.value = '';
+            }
+        });
+        
+        // Validation du formulaire
+        (function() {
+            'use strict';
+            var forms = document.getElementsByClassName('needs-validation');
+            var validation = Array.prototype.filter.call(forms, function(form) {
+                form.addEventListener('submit', function(event) {
+                    if (form.checkValidity() === false) {
+                        event.preventDefault();
+                        event.stopPropagation();
+                    }
+                    form.classList.add('was-validated');
+                }, false);
+            });
+        })();
+    });
+</script>
+{% endblock %}
+{% endblock %}

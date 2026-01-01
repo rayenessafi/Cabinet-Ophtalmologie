@@ -1,0 +1,102 @@
+{% extends 'base_auth.html.twig' %}
+
+{% block title %}Inscription – Cabinet d'Ophtalmologie{% endblock %}
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset('css/style2.css') }}">
+{% endblock %}
+
+{% block body %}
+
+<div class="register-page">
+
+    <div class="register-card">
+
+        <div class="register-header">
+            <img src="https://cdn-icons-png.flaticon.com/512/2967/2967350.png" alt="Eye">
+            <h2>Créer un compte</h2>
+            <p>Cabinet d'Ophtalmologie</p>
+        </div>
+
+        {% for flash_error in app.flashes('verify_email_error') %}
+            <div class="alert alert-danger">{{ flash_error }}</div>
+        {% endfor %}
+
+        {% for flash_success in app.flashes('success') %}
+            <div class="alert alert-success">{{ flash_success }}</div>
+        {% endfor %}
+
+        {% if not registrationForm.vars.valid %}
+            <div class="alert alert-danger">
+                <strong>Erreurs de validation :</strong>
+                <ul class="mb-0">
+                    {% for error in registrationForm.vars.errors %}
+                        <li>{{ error.message }}</li>
+                    {% endfor %}
+                    {% for child in registrationForm.children %}
+                        {% for error in child.vars.errors %}
+                            <li><strong>{{ child.vars.label }}:</strong> {{ error.message }}</li>
+                        {% endfor %}
+                    {% endfor %}
+                </ul>
+            </div>
+        {% endif %}
+
+        {{ form_start(registrationForm) }}
+
+            <div class="form-group">
+                {{ form_label(registrationForm.nom) }}
+                {{ form_widget(registrationForm.nom) }}
+                {{ form_errors(registrationForm.nom) }}
+            </div>
+
+            <div class="form-group">
+                {{ form_label(registrationForm.prenom) }}
+                {{ form_widget(registrationForm.prenom) }}
+                {{ form_errors(registrationForm.prenom) }}
+            </div>
+
+            <div class="form-group">
+                {{ form_label(registrationForm.telephone) }}
+                {{ form_widget(registrationForm.telephone) }}
+                {{ form_errors(registrationForm.telephone) }}
+            </div>
+
+            <div class="form-group">
+                {{ form_label(registrationForm.adresse) }}
+                {{ form_widget(registrationForm.adresse) }}
+                {{ form_errors(registrationForm.adresse) }}
+            </div>
+
+            <div class="form-group">
+                {{ form_label(registrationForm.email) }}
+                {{ form_widget(registrationForm.email) }}
+                {{ form_errors(registrationForm.email) }}
+            </div>
+
+            <div class="form-group">
+             {{ form_row(registrationForm.plainPassword, { 
+                   'label': 'Mot de passe', 
+                   'attr': {'placeholder': 'Mot de passe sécurisé'} 
+      ,         }) }}            
+        </div>
+
+            <div class="form-check">
+                {{ form_widget(registrationForm.agreeTerms) }}
+                {{ form_label(registrationForm.agreeTerms) }}
+                {{ form_errors(registrationForm.agreeTerms) }}
+            </div>
+
+            <button type="submit" class="register-btn">S’inscrire</button>
+
+            <p class="login-link">
+                Déjà un compte ? <a href="{{ path('app_login') }}">Se connecter</a>
+            </p>
+
+        {{ form_end(registrationForm) }}
+
+    </div>
+
+</div>
+
+{% endblock %}

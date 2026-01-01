@@ -1,0 +1,180 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Notre Équipe - Cabinet d'Ophtalmologie{% endblock %}
+
+{% block body %}
+<div style="background: #f1f5f9; min-height: 100vh; padding-top: 80px;">
+    <!-- En-tête -->
+    <div style="background: linear-gradient(135deg, #1e3a8a 0%, #312e81 100%); color: white; padding: 60px 0 40px;">
+        <div class="container">
+            <h1 style="font-size: 2.5rem; font-weight: 700; margin-bottom: 1rem;">Notre Équipe</h1>
+            <p style="font-size: 1.1rem; opacity: 0.9;">Des professionnels dédiés à votre santé oculaire</p>
+        </div>
+    </div>
+
+    <div class="container" style="padding: 60px 0;">
+        <!-- À propos du cabinet -->
+        <div class="row g-4 mb-5">
+            <div class="col-lg-6">
+                <img src="{{ asset('images/images.jpeg') }}" alt="Cabinet" style="width: 100%; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
+            </div>
+            <div class="col-lg-6">
+                <h2 style="font-size: 2rem; font-weight: 700; color: #1e3a8a; margin-bottom: 24px;">À propos de nous</h2>
+                <p style="color: #64748b; line-height: 1.8; margin-bottom: 16px;">
+                    Le Cabinet d'Ophtalmologie est un centre de santé oculaire de renommée, spécialisé dans le diagnostic et le traitement des maladies des yeux. Avec plus de 15 ans d'expérience, nous offrons des soins de qualité supérieure à nos patients.
+                </p>
+                <p style="color: #64748b; line-height: 1.8; margin-bottom: 16px;">
+                    Nous utilisons les dernières technologies et équipements pour assurer un diagnostic précis et un traitement efficace. Notre équipe est composée de médecins expérimentés et de personnel soignant dévoué.
+                </p>
+                <p style="color: #64748b; line-height: 1.8; margin-bottom: 24px;">
+                    Notre mission est de fournir les meilleurs soins oculaires possibles dans un environnement confortable et accueillant pour nos patients.
+                </p>
+                <div style="display: flex; gap: 20px;">
+                    <div style="text-align: center;">
+                        <div style="font-size: 2rem; font-weight: 700; color: #1e3a8a;">15+</div>
+                        <div style="color: #64748b; font-size: 0.875rem;">Années d'expérience</div>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="font-size: 2rem; font-weight: 700; color: #1e3a8a;">5000+</div>
+                        <div style="color: #64748b; font-size: 0.875rem;">Patients satisfaits</div>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="font-size: 2rem; font-weight: 700; color: #1e3a8a;">98%</div>
+                        <div style="color: #64748b; font-size: 0.875rem;">Satisfaction</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Notre équipe -->
+        <h2 style="font-size: 2rem; font-weight: 700; color: #1e3a8a; margin-bottom: 24px; text-align: center; margin-top: 60px;">Notre Équipe Médicale</h2>
+        
+        <div class="row g-4">
+            <!-- Docteur 1 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card" style="border: none; border-radius: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); overflow: hidden;">
+                    <div style="background: linear-gradient(135deg, #1e3a8a, #312e81); height: 200px; display: flex; align-items: center; justify-content: center; color: white; font-size: 4rem;">
+                        <i class="bi bi-person-fill"></i>
+                    </div>
+                    <div class="card-body p-4">
+                        <h5 style="font-weight: 600; margin-bottom: 4px;">Dr. Mohamed Ahmed</h5>
+                        <p style="color: #1e3a8a; font-size: 0.875rem; margin-bottom: 12px;">Ophtalmologue - Spécialiste en chirurgie réfractive</p>
+                        <p style="color: #64748b; font-size: 0.875rem; line-height: 1.6; margin-bottom: 12px;">
+                            Diplôme de l'Université de Tunis. Spécialiste reconnu en chirurgie réfractive avec plus de 12 ans d'expérience.
+                        </p>
+                        <div style="display: flex; gap: 8px; justify-content: center;">
+                            <a href="#" style="display: inline-flex; width: 36px; height: 36px; align-items: center; justify-content: center; background: #f1f5f9; border-radius: 50%; color: #1e3a8a; text-decoration: none;">
+                                <i class="bi bi-facebook"></i>
+                            </a>
+                            <a href="#" style="display: inline-flex; width: 36px; height: 36px; align-items: center; justify-content: center; background: #f1f5f9; border-radius: 50%; color: #1e3a8a; text-decoration: none;">
+                                <i class="bi bi-linkedin"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Docteur 2 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card" style="border: none; border-radius: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); overflow: hidden;">
+                    <div style="background: linear-gradient(135deg, #1e3a8a, #312e81); height: 200px; display: flex; align-items: center; justify-content: center; color: white; font-size: 4rem;">
+                        <i class="bi bi-person-fill"></i>
+                    </div>
+                    <div class="card-body p-4">
+                        <h5 style="font-weight: 600; margin-bottom: 4px;">Dr. Fatima Zainab</h5>
+                        <p style="color: #1e3a8a; font-size: 0.875rem; margin-bottom: 12px;">Ophtalmologue - Spécialiste en glaucome</p>
+                        <p style="color: #64748b; font-size: 0.875rem; line-height: 1.6; margin-bottom: 12px;">
+                            Diplôme de l'Université de Sfax. Experte dans le diagnostic et traitement du glaucome avec 10 ans d'expérience.
+                        </p>
+                        <div style="display: flex; gap: 8px; justify-content: center;">
+                            <a href="#" style="display: inline-flex; width: 36px; height: 36px; align-items: center; justify-content: center; background: #f1f5f9; border-radius: 50%; color: #1e3a8a; text-decoration: none;">
+                                <i class="bi bi-facebook"></i>
+                            </a>
+                            <a href="#" style="display: inline-flex; width: 36px; height: 36px; align-items: center; justify-content: center; background: #f1f5f9; border-radius: 50%; color: #1e3a8a; text-decoration: none;">
+                                <i class="bi bi-linkedin"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Docteur 3 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card" style="border: none; border-radius: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); overflow: hidden;">
+                    <div style="background: linear-gradient(135deg, #1e3a8a, #312e81); height: 200px; display: flex; align-items: center; justify-content: center; color: white; font-size: 4rem;">
+                        <i class="bi bi-person-fill"></i>
+                    </div>
+                    <div class="card-body p-4">
+                        <h5 style="font-weight: 600; margin-bottom: 4px;">Dr. Karim Sami</h5>
+                        <p style="color: #1e3a8a; font-size: 0.875rem; margin-bottom: 12px;">Ophtalmologue - Spécialiste en rétine</p>
+                        <p style="color: #64748b; font-size: 0.875rem; line-height: 1.6; margin-bottom: 12px;">
+                            Diplôme de l'Université de Sousse. Passionné par les maladies de la rétine avec 8 ans d'expérience clinique.
+                        </p>
+                        <div style="display: flex; gap: 8px; justify-content: center;">
+                            <a href="#" style="display: inline-flex; width: 36px; height: 36px; align-items: center; justify-content: center; background: #f1f5f9; border-radius: 50%; color: #1e3a8a; text-decoration: none;">
+                                <i class="bi bi-facebook"></i>
+                            </a>
+                            <a href="#" style="display: inline-flex; width: 36px; height: 36px; align-items: center; justify-content: center; background: #f1f5f9; border-radius: 50%; color: #1e3a8a; text-decoration: none;">
+                                <i class="bi bi-linkedin"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Valeurs du cabinet -->
+        <div style="background: white; border-radius: 16px; padding: 40px; margin-top: 60px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+            <h3 style="font-size: 1.8rem; font-weight: 700; color: #1e3a8a; margin-bottom: 32px; text-align: center;">Nos Valeurs</h3>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3">
+                    <div style="text-align: center;">
+                        <div style="width: 80px; height: 80px; background: linear-gradient(135deg, rgba(30, 58, 138, 0.1), rgba(49, 46, 129, 0.1)); border-radius: 16px; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; font-size: 2rem; color: #1e3a8a;">
+                            <i class="bi bi-heart"></i>
+                        </div>
+                        <h5 style="font-weight: 600; margin-bottom: 8px;">Bienveillance</h5>
+                        <p style="color: #64748b; font-size: 0.875rem;">Nous mettons le bien-être de nos patients au cœur de nos actions</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3">
+                    <div style="text-align: center;">
+                        <div style="width: 80px; height: 80px; background: linear-gradient(135deg, rgba(30, 58, 138, 0.1), rgba(49, 46, 129, 0.1)); border-radius: 16px; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; font-size: 2rem; color: #1e3a8a;">
+                            <i class="bi bi-check-circle"></i>
+                        </div>
+                        <h5 style="font-weight: 600; margin-bottom: 8px;">Excellence</h5>
+                        <p style="color: #64748b; font-size: 0.875rem;">Excellence dans la qualité des soins et du service</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3">
+                    <div style="text-align: center;">
+                        <div style="width: 80px; height: 80px; background: linear-gradient(135deg, rgba(30, 58, 138, 0.1), rgba(49, 46, 129, 0.1)); border-radius: 16px; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; font-size: 2rem; color: #1e3a8a;">
+                            <i class="bi bi-shield-check"></i>
+                        </div>
+                        <h5 style="font-weight: 600; margin-bottom: 8px;">Confiance</h5>
+                        <p style="color: #64748b; font-size: 0.875rem;">Transparence et confiance dans tous nos échanges</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3">
+                    <div style="text-align: center;">
+                        <div style="width: 80px; height: 80px; background: linear-gradient(135deg, rgba(30, 58, 138, 0.1), rgba(49, 46, 129, 0.1)); border-radius: 16px; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; font-size: 2rem; color: #1e3a8a;">
+                            <i class="bi bi-graph-up"></i>
+                        </div>
+                        <h5 style="font-weight: 600; margin-bottom: 8px;">Innovation</h5>
+                        <p style="color: #64748b; font-size: 0.875rem;">Utilisation des technologies les plus récentes</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bouton de retour -->
+    <div style="text-align: center; padding: 40px 0;">
+        <a href="{{ path('app_home') }}" class="btn" style="background: #f1f5f9; color: #1e3a8a; padding: 12px 32px; border-radius: 8px; border: 1px solid #e2e8f0; text-decoration: none; font-weight: 600; transition: all 0.3s;">
+            <i class="bi bi-arrow-left me-2"></i>Retour à l'accueil
+        </a>
+    </div>
+</div>
+{% endblock %}

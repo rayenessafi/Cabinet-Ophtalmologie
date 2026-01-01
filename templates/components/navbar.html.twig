@@ -1,0 +1,105 @@
+<nav class="navbar navbar-expand-lg navbar-light fixed-top navbar-custom">
+    <div class="container">
+
+        <!-- LOGO -->
+        <a class="navbar-brand" href="{{ path('app_home') }}">
+            <i class="bi bi-eye-fill me-2"></i>
+            Cabinet Ophtalmologie
+        </a>
+
+        <!-- TOGGLER MOBILE -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- MENU -->
+        <div class="collapse navbar-collapse" id="navbarNav">
+
+            <!-- MENU GAUCHE -->
+            <ul class="navbar-nav ms-auto align-items-lg-center">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ path('app_home') }}">Accueil</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ path('app_services') }}">Services</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ path('app_about') }}">Notre Équipe</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ path('app_contact') }}">Contact</a>
+                </li>
+
+                {% if is_granted('ROLE_PATIENT') %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ path('patient_dashboard') }}">Mon Espace</a>
+                    </li>
+                {% endif %}
+
+                {% if is_granted('ROLE_ADMIN') %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ path('admin_dashboard') }}">Administration</a>
+                    </li>
+                {% endif %}
+
+                {% if is_granted('ROLE_SUPER_ADMIN') %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ path('super_admin_dashboard') }}">Espace Médecin</a>
+                    </li>
+                {% endif %}
+            </ul>
+
+            <!-- MENU DROITE (AUTH) -->
+            <ul class="navbar-nav ms-lg-4 align-items-lg-center">
+
+                {% if app.user %}
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="userDropdown"
+                           role="button" data-bs-toggle="dropdown">
+                            {% if app.user.photo %}
+                                <img src="{{ asset('uploads/profils/' ~ app.user.photo) }}" alt="Photo" style="width: 32px; height: 32px; border-radius: 50%; object-fit: cover; display: inline-block; margin-right: 8px;">
+                            {% else %}
+                                <i class="bi bi-person-circle me-1"></i>
+                            {% endif %}
+                            {{ app.user.prenom }}
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li>
+                                <a class="dropdown-item" href="{{ path('patient_profil') }}">
+                                    <i class="bi bi-person me-1"></i> Mon Profil
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="{{ path('app_dashboard') }}">
+                                    <i class="bi bi-speedometer2 me-1"></i> Tableau de bord
+                                </a>
+                            </li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li>
+                                <a class="dropdown-item text-danger" href="{{ path('app_logout') }}">
+                                    <i class="bi bi-box-arrow-right me-1"></i> Déconnexion
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                {% else %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ path('app_login') }}">
+                            <i class="bi bi-box-arrow-in-right me-1"></i> Connexion
+                        </a>
+                    </li>
+                    <li class="nav-item ms-lg-2">
+                        <a class="btn btn-primary rounded-pill px-3" href="{{ path('app_register') }}">
+                            Inscription
+                        </a>
+                    </li>
+                {% endif %}
+
+            </ul>
+        </div>
+    </div>
+</nav>

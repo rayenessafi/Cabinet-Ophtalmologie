@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Ophtelmologue{% endblock %}</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+<nav class="nav">
+    {% if app.user %}
+        Bonjour, {{ app.user.nom ?: app.user.email }} | <a href="{{ path('app_logout') }}">Logout</a>
+    {% else %}
+        <a href="{{ path('app_login') }}">Login</a> | <a href="{{ path('app_register') }}">Register</a>
+    {% endif %}
+</nav>
+<main class="container">
+    {% block body %}{% endblock %}
+</main>
+</body>
+</html>

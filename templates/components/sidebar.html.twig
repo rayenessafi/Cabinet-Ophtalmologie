@@ -1,0 +1,123 @@
+{# mon-projet/templates/components/sidebar.html.twig #}
+{% if is_granted('ROLE_PATIENT') %}
+    <!-- Sidebar Patient -->
+    <div class="sidebar col-md-3 col-lg-2 d-md-block bg-light sidebar">
+        <div class="sidebar-sticky pt-3">
+            <h6 class="sidebar-heading px-3 mt-4 mb-1 text-muted">
+                <i class="bi bi-person"></i> Mon Espace
+            </h6>
+            <ul class="nav flex-column">
+                <li class="nav-item">
+                    <a class="nav-link {{ app.request.get('_route') == 'patient_dashboard' ? 'active' }}" 
+                       href="{{ path('patient_dashboard') }}">
+                        <i class="bi bi-speedometer2"></i> Tableau de bord
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {{ app.request.get('_route') == 'patient_rendez_vous' ? 'active' }}" 
+                       href="{{ path('patient_rendez_vous') }}">
+                        <i class="bi bi-calendar-check"></i> Mes rendez-vous
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {{ app.request.get('_route') == 'patient_nouveau_rdv' ? 'active' }}" 
+                       href="{{ path('patient_nouveau_rdv') }}">
+                        <i class="bi bi-calendar-plus"></i> Nouveau rendez-vous
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {{ app.request.get('_route') == 'patient_profil' ? 'active' }}" 
+                       href="{{ path('patient_profil') }}">
+                        <i class="bi bi-person-circle"></i> Mon profil
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+{% elseif is_granted('ROLE_ADMIN') %}
+    <!-- Sidebar Admin -->
+    <div class="sidebar col-md-3 col-lg-2 d-md-block bg-light sidebar">
+        <div class="sidebar-sticky pt-3">
+            <h6 class="sidebar-heading px-3 mt-4 mb-1 text-muted">
+                <i class="bi bi-shield-check"></i> Administration
+            </h6>
+            <ul class="nav flex-column">
+                <li class="nav-item">
+                    <a class="nav-link {{ app.request.get('_route') == 'admin_dashboard' ? 'active' }}" 
+                       href="{{ path('admin_dashboard') }}">
+                        <i class="bi bi-speedometer2"></i> Tableau de bord
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {{ app.request.get('_route') == 'admin_users' ? 'active' }}" 
+                       href="{{ path('admin_users') }}">
+                        <i class="bi bi-people"></i> Utilisateurs
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {{ app.request.get('_route') == 'admin_services' ? 'active' }}" 
+                       href="{{ path('admin_services') }}">
+                        <i class="bi bi-clipboard-check"></i> Services
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {{ app.request.get('_route') == 'admin_prestations' ? 'active' }}" 
+                       href="{{ path('admin_prestations') }}">
+                        <i class="bi bi-briefcase"></i> Prestations
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {{ app.request.get('_route') == 'admin_rdv' ? 'active' }}" 
+                       href="{{ path('admin_rdv') }}">
+                        <i class="bi bi-calendar-week"></i> Rendez-vous
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+{% elseif is_granted('ROLE_SUPERADMIN') %}
+    <!-- Sidebar Super Admin -->
+    <div class="sidebar col-md-3 col-lg-2 d-md-block bg-light sidebar">
+        <div class="sidebar-sticky pt-3">
+            <h6 class="sidebar-heading px-3 mt-4 mb-1 text-muted">
+                <i class="bi bi-heart-pulse"></i> Espace Médecin
+            </h6>
+            <ul class="nav flex-column">
+                <li class="nav-item">
+                    <a class="nav-link {{ app.request.get('_route') == 'super_admin_dashboard' ? 'active' }}" 
+                       href="{{ path('super_admin_dashboard') }}">
+                        <i class="bi bi-speedometer2"></i> Tableau de bord
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {{ app.request.get('_route') == 'super_admin_rendez_vous' ? 'active' }}" 
+                       href="{{ path('super_admin_rendez_vous') }}">
+                        <i class="bi bi-calendar-check"></i> Mes rendez-vous
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {{ app.request.get('_route') == 'super_admin_disponibilites' ? 'active' }}" 
+                       href="{{ path('super_admin_disponibilites') }}">
+                        <i class="bi bi-clock"></i> Mes disponibilités
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {{ app.request.get('_route') == 'super_admin_gestion_admin' ? 'active' }}" 
+                       href="{{ path('super_admin_gestion_admin') }}">
+                        <i class="bi bi-person-gear"></i> Gérer les secrétaires
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ path('super_admin_calendar') }}">
+                        <i class="bi bi-calendar3"></i> Calendrier
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ path('super_admin_statistiques') }}">
+                        <i class="bi bi-bar-chart"></i> Statistiques
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+{% endif %}

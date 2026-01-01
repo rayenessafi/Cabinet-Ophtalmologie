@@ -1,0 +1,7 @@
+framework:
+    mailer:
+        dsn: '%env(MAILER_DSN)%'
+        envelope:
+         sender: 'safirayen18@gmail.com'
+        headers:
+            from: 'Cabinet Ophtalmologie <safirayen18@gmail.com>'

@@ -1,0 +1,6 @@
+# translations/validators.fr.yaml
+This value should not be blank.: "Ce champ ne peut pas être vide."
+This value is too short. It should have {{ limit }} characters or more.: "Votre mot de passe doit contenir au moins {{ limit }} caractères."
+This value is not valid.: "Valeur non valide."
+This value should contain at least one uppercase letter.: "Votre mot de passe doit contenir au moins une lettre majuscule."
+This value should contain at least one number.: "Votre mot de passe doit contenir au moins un chiffre."

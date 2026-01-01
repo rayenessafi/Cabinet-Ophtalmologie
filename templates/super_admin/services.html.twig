@@ -1,0 +1,29 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Services - Super Admin{% endblock %}
+
+{% block body %}
+<div class="container-fluid">
+    <div class="row">
+        {% include 'components/sidebar.html.twig' %}
+        
+        <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4" style="margin-top: 50px;">
+            <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                <h1 class="h2">Services du Cabinet</h1>
+                <div class="btn-toolbar mb-2 mb-md-0">
+                    <a href="{{ path('super_admin_dashboard') }}" class="btn btn-secondary">
+                        <i class="bi bi-arrow-left"></i> Retour
+                    </a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-body">
+                    <p class="text-muted">{{ message }}</p>
+                    <p>Ici vous pouvez gérer les services proposés par le cabinet.</p>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+{% endblock %}

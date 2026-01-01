@@ -1,0 +1,424 @@
+{# templates/super_admin/calendar.html.twig #}
+{% extends 'base.html.twig' %}
+
+{% block title %}Calendrier - Super Admin{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --success: #059669;
+            --warning: #d97706;
+            --danger: #dc2626;
+            --info: #0284c7;
+        }
+
+        body {
+            background: #f1f5f9;
+        }
+
+        .sidebar {
+            background: white;
+            min-height: calc(100vh - 56px);
+            box-shadow: 2px 0 8px rgba(0, 0, 0, 0.05);
+            position: fixed;
+            left: 0;
+            top: 56px;
+            width: 16.66666667%;
+            max-height: calc(100vh - 56px);
+            overflow-y: auto;
+            padding-top: 20px;
+        }
+
+        .sidebar .nav-link {
+            color: #475569;
+            padding: 12px 20px;
+            margin: 4px 8px;
+            border-radius: 10px;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .sidebar .nav-link:hover {
+            background: #f1f5f9;
+            color: var(--primary);
+            transform: translateX(4px);
+        }
+
+        .sidebar .nav-link.active {
+            background: linear-gradient(135deg, #1e3a8a 0%, #312e81 100%);
+            color: white;
+            box-shadow: 0 4px 12px rgba(30, 58, 138, 0.2);
+        }
+
+        .calendar-card {
+            border: none;
+            border-radius: 16px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .calendar-header {
+            background: linear-gradient(135deg, #1e3a8a 0%, #312e81 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 16px 16px 0 0;
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 1px;
+            background: #e2e8f0;
+            border: 1px solid #e2e8f0;
+        }
+
+        .calendar-day-header {
+            background: #f8fafc;
+            padding: 12px;
+            text-align: center;
+            font-weight: 600;
+            color: #1e293b;
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .calendar-day {
+            background: white;
+            min-height: 120px;
+            padding: 8px;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .calendar-day:hover {
+            background: #f8fafc;
+        }
+
+        .calendar-day.other-month {
+            background: #f8fafc;
+            color: #94a3b8;
+        }
+
+        .calendar-day.today {
+            background: rgba(30, 58, 138, 0.05);
+            border: 2px solid #1e3a8a;
+        }
+
+        .day-number {
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 4px;
+        }
+
+        .calendar-day.other-month .day-number {
+            color: #cbd5e1;
+        }
+
+        .rdv-item {
+            background: linear-gradient(135deg, #1e3a8a 0%, #312e81 100%);
+            color: white;
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            margin-bottom: 4px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .rdv-item:hover {
+            transform: scale(1.02);
+            box-shadow: 0 2px 8px rgba(30, 58, 138, 0.3);
+        }
+
+        .rdv-item.attente {
+            background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+        }
+
+        .rdv-item.confirme {
+            background: linear-gradient(135deg, #059669 0%, #047857 100%);
+        }
+
+        .rdv-item.annule {
+            background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+        }
+
+        .legend {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.875rem;
+        }
+
+        .legend-color {
+            width: 16px;
+            height: 16px;
+            border-radius: 4px;
+        }
+
+        .btn-nav {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 8px;
+            transition: all 0.2s;
+        }
+
+        .btn-nav:hover {
+            background: rgba(255, 255, 255, 0.3);
+            color: white;
+        }
+    </style>
+{% endblock %}
+
+{% block body %}
+<div class="container-fluid">
+    <div class="row">
+        <!-- Sidebar -->
+        <div class="col-md-2 p-0">
+            <div class="sidebar">
+                <nav class="nav flex-column py-3">
+                    <a class="nav-link" href="{{ path('super_admin_dashboard') }}">
+                        <i class="bi bi-speedometer2 me-2"></i> Tableau de bord
+                    </a>
+                    
+                    <a class="nav-link active" href="{{ path('super_admin_calendar') }}">
+                        <i class="bi bi-calendar3 me-2"></i> Calendrier
+                    </a>
+                  
+                    
+                </nav>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="col-md-10 p-4" style="margin-left: 13%; margin-top: 40px;">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h1 class="mb-1">Calendrier des rendez-vous</h1>
+                    <p class="text-muted mb-0">Vue mensuelle de tous vos rendez-vous</p>
+                </div>
+                <div>
+                    <a href="{{ path('super_admin_dashboard') }}" class="btn btn-outline-secondary">
+                        <i class="bi bi-arrow-left me-2"></i>Retour
+                    </a>
+                </div>
+            </div>
+
+            <!-- Calendrier -->
+            <div class="card calendar-card">
+                <div class="calendar-header">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <button class="btn btn-nav" onclick="previousMonth()">
+                            <i class="bi bi-chevron-left"></i> Précédent
+                        </button>
+                        <h3 class="mb-0" id="currentMonth"></h3>
+                        <button class="btn btn-nav" onclick="nextMonth()">
+                            Suivant <i class="bi bi-chevron-right"></i>
+                        </button>
+                    </div>
+                    <div class="legend">
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: linear-gradient(135deg, #d97706 0%, #b45309 100%);"></div>
+                            <span>En attente</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: linear-gradient(135deg, #059669 0%, #047857 100%);"></div>
+                            <span>Confirmé</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);"></div>
+                            <span>Annulé</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="calendar-grid" id="calendar">
+                    <!-- Headers -->
+                    <div class="calendar-day-header">Lun</div>
+                    <div class="calendar-day-header">Mar</div>
+                    <div class="calendar-day-header">Mer</div>
+                    <div class="calendar-day-header">Jeu</div>
+                    <div class="calendar-day-header">Ven</div>
+                    <div class="calendar-day-header">Sam</div>
+                    <div class="calendar-day-header">Dim</div>
+                    
+                    <!-- Les jours seront générés par JavaScript -->
+                </div>
+            </div>
+
+            <!-- Statistiques rapides -->
+            <div class="row g-3 mt-4">
+                <div class="col-md-3">
+                    <div class="card text-center">
+                        <div class="card-body">
+                            <h3 class="text-primary mb-0">0</h3>
+                            <small class="text-muted">Ce mois</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card text-center">
+                        <div class="card-body">
+                            <h3 class="text-success mb-0">0</h3>
+                            <small class="text-muted">Confirmés</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card text-center">
+                        <div class="card-body">
+                            <h3 class="text-warning mb-0">0</h3>
+                            <small class="text-muted">En attente</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card text-center">
+                        <div class="card-body">
+                            <h3 class="text-danger mb-0">0</h3>
+                            <small class="text-muted">Annulés</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+let currentDate = new Date();
+
+const months = [
+    'Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin',
+    'Juillet', 'Août', 'Septembre', 'Octobre', 'Novembre', 'Décembre'
+];
+
+// Données de rendez-vous depuis Symfony
+const appointments = {
+    {% for rdv in rendezVous %}
+        '{{ rdv.dateRdv|date('Y-m-d') }}': [
+            {
+                time: '{{ rdv.heureRdv|date('H:i') }}',
+                patient: '{{ rdv.patient.prenom }} {{ rdv.patient.nom }}',
+                status: '{{ rdv.statut }}'
+            }
+            {% if not loop.last %},{% endif %}
+        ]{% if not loop.last %},{% endif %}
+    {% endfor %}
+};
+
+function renderCalendar() {
+    const year = currentDate.getFullYear();
+    const month = currentDate.getMonth();
+    
+    // Mise à jour du titre
+    document.getElementById('currentMonth').textContent = `${months[month]} ${year}`;
+    
+    // Premier jour du mois
+    const firstDay = new Date(year, month, 1);
+    const lastDay = new Date(year, month + 1, 0);
+    
+    // Ajuster pour commencer le lundi (0 = dimanche, 1 = lundi)
+    let startDay = firstDay.getDay();
+    startDay = startDay === 0 ? 6 : startDay - 1;
+    
+    // Jours du mois précédent
+    const prevMonthLastDay = new Date(year, month, 0).getDate();
+    
+    const calendar = document.getElementById('calendar');
+    
+    // Garder les headers
+    const headers = Array.from(calendar.children).slice(0, 7);
+    calendar.innerHTML = '';
+    headers.forEach(header => calendar.appendChild(header));
+    
+    // Jours du mois précédent
+    for (let i = startDay - 1; i >= 0; i--) {
+        const day = prevMonthLastDay - i;
+        calendar.appendChild(createDayElement(day, true, false));
+    }
+    
+    // Jours du mois actuel
+    const today = new Date();
+    for (let day = 1; day <= lastDay.getDate(); day++) {
+        const isToday = (
+            day === today.getDate() &&
+            month === today.getMonth() &&
+            year === today.getFullYear()
+        );
+        calendar.appendChild(createDayElement(day, false, isToday));
+    }
+    
+    // Jours du mois suivant pour compléter la grille
+    const remainingDays = 42 - calendar.children.length + 7; // 6 semaines * 7 jours + headers
+    for (let day = 1; day <= remainingDays; day++) {
+        calendar.appendChild(createDayElement(day, true, false));
+    }
+}
+
+function createDayElement(day, isOtherMonth, isToday) {
+    const dayDiv = document.createElement('div');
+    dayDiv.className = 'calendar-day';
+    
+    if (isOtherMonth) {
+        dayDiv.classList.add('other-month');
+    }
+    
+    if (isToday) {
+        dayDiv.classList.add('today');
+    }
+    
+    const dayNumber = document.createElement('div');
+    dayNumber.className = 'day-number';
+    dayNumber.textContent = day;
+    dayDiv.appendChild(dayNumber);
+    
+    // Ajouter les vrais rendez-vous
+    if (!isOtherMonth) {
+        const year = currentDate.getFullYear();
+        const month = String(currentDate.getMonth() + 1).padStart(2, '0');
+        const dayStr = String(day).padStart(2, '0');
+        const dateKey = `${year}-${month}-${dayStr}`;
+        
+        if (appointments[dateKey]) {
+            appointments[dateKey].forEach(rdv => {
+                const rdvDiv = document.createElement('div');
+                rdvDiv.className = `rdv-item ${rdv.status === 'confirmé' ? 'confirme' : rdv.status === 'en_attente' ? 'attente' : 'annule'}`;
+                rdvDiv.textContent = `${rdv.time}`;
+                rdvDiv.title = `${rdv.patient} - ${rdv.status}`;
+                rdvDiv.onclick = () => alert(`Rendez-vous: ${rdv.patient}\nHeure: ${rdv.time}\nStatut: ${rdv.status}`);
+                dayDiv.appendChild(rdvDiv);
+            });
+        }
+    }
+    
+    return dayDiv;
+}
+
+function previousMonth() {
+    currentDate.setMonth(currentDate.getMonth() - 1);
+    renderCalendar();
+}
+
+function nextMonth() {
+    currentDate.setMonth(currentDate.getMonth() + 1);
+    renderCalendar();
+}
+
+// Initialiser le calendrier
+renderCalendar();
+</script>
+{% endblock %}

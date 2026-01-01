@@ -1,0 +1,128 @@
+{# templates/admin/users.html.twig #}
+{% extends 'base.html.twig' %}
+
+{% block title %}Gestion des utilisateurs - Admin{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <style>
+        body { background: #f1f5f9; }
+        .table-card {
+            border: none;
+            border-radius: 16px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+        .table thead th {
+            background: #f8fafc;
+            border: none;
+            font-weight: 600;
+            padding: 16px;
+        }
+    </style>
+{% endblock %}
+
+{% block body %}
+<div class="container-fluid">
+    <div class="row">
+        {% include 'components/sidebar.html.twig' %}
+        
+        <main class="col-md-9 col-lg-10 p-4" style="margin-left: 16.66666667%; margin-top: 50px;">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h1 class="mb-1">Gestion des utilisateurs</h1>
+                    <p class="text-muted mb-0">Liste de tous les utilisateurs</p>
+                </div>
+                <a href="{{ path('admin_nouvel_utilisateur') }}" class="btn btn-primary">
+                    <i class="bi bi-person-plus me-2"></i>Nouvel utilisateur
+                </a>
+            </div>
+
+            <div class="card table-card">
+                <div class="card-header bg-white border-0 d-flex justify-content-between align-items-center py-3">
+                    <h5 class="mb-0">Liste des utilisateurs</h5>
+                    <span class="badge bg-primary">{{ users|length }} utilisateur(s)</span>
+                </div>
+                <div class="card-body p-0">
+                    {% if users|length > 0 %}
+                        <div class="table-responsive">
+                            <table class="table table-hover mb-0">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Nom & Prénom</th>
+                                        <th>Email</th>
+                                        <th>Téléphone</th>
+                                        <th>Rôle</th>
+                                        <th>Date de création</th>
+                                        <th>Statut</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for user in users %}
+                                        <tr>
+                                            <td>{{ user.id }}</td>
+                                            <td>
+                                                <strong>{{ user.prenom }} {{ user.nom }}</strong>
+                                            </td>
+                                            <td>{{ user.email }}</td>
+                                            <td>{{ user.telephone ?? 'Non renseigné' }}</td>
+                                            <td>
+                                                {% if 'ROLE_SUPERADMIN' in user.roles %}
+                                                    <span class="badge bg-danger">Médecin</span>
+                                                {% elseif 'ROLE_ADMIN' in user.roles %}
+                                                    <span class="badge bg-warning text-dark">Secrétaire</span>
+                                                {% else %}
+                                                    <span class="badge bg-info">Patient</span>
+                                                {% endif %}
+                                            </td>
+                                            <td>{{ user.createdAt|date('d/m/Y') }}</td>
+                                            <td>
+                                                {% if user.isActive %}
+                                                    <span class="badge bg-success">Actif</span>
+                                                {% else %}
+                                                    <span class="badge bg-danger">Inactif</span>
+                                                {% endif %}
+                                            </td>
+                                            <td>
+                                                <div class="btn-group btn-group-sm">
+                                                    <a href="{{ path('admin_editer_utilisateur', {'id': user.id}) }}" 
+                                                       class="btn btn-warning" title="Modifier">
+                                                        <i class="bi bi-pencil"></i>
+                                                    </a>
+                                                    {% if is_granted('ROLE_SUPERADMIN') %}
+                                                        <a href="{{ path('admin_supprimer_utilisateur', {'id': user.id}) }}" 
+                                                           class="btn btn-danger" 
+                                                           title="Supprimer"
+                                                           onclick="return confirm('Supprimer cet utilisateur ? Cette action est irréversible.');">
+                                                            <i class="bi bi-trash"></i>
+                                                        </a>
+                                                    {% endif %}
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    {% else %}
+                        <div class="text-center py-5">
+                            <i class="bi bi-people fs-1 text-muted"></i>
+                            <h4 class="mt-3">Aucun utilisateur trouvé</h4>
+                            <a href="{{ path('admin_nouvel_utilisateur') }}" class="btn btn-primary">
+                                <i class="bi bi-person-plus"></i> Ajouter un utilisateur
+                            </a>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+{% endblock %}
+
+
+
+
+
+
