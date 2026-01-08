@@ -63,15 +63,8 @@ class PatientController extends AbstractController
         $rendezVous->setPatient($this->getUser());
         $rendezVous->setStatut(RendezVous::STATUT_ATTENTE);
 
-        // Filtrer les services par nom
-        $servicesDisponibles = $serviceRepo->findByNoms([
-            'Consultation générale',
-            'Examen de routine des yeux',
-            'Examen de la vue',
-            'Suivi post-opératoire',
-            'Diagnostic spécialisé',
-            'Contrôle annuel'
-        ]);
+        // Récupérer tous les services actifs depuis la base de données
+        $servicesDisponibles = $serviceRepo->findAllActive();
 
         $form = $this->createForm(RendezVousType::class, $rendezVous, [
             'services' => $servicesDisponibles,

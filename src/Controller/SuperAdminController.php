@@ -9,11 +9,14 @@ use Symfony\Component\Form\Extension\Core\Type\TextareaType;
 use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
 use App\Entity\Disponibilite as DisponibiliteEntity;
 use App\Entity\Message;
+use App\Entity\Service;
 use App\Form\DisponibiliteType;
+use App\Form\ServiceType;
 use App\Repository\RendezVousRepository;
 use App\Repository\UserRepository;
 use App\Repository\DisponibiliteRepository;
 use App\Repository\MessageRepository;
+use App\Repository\ServiceRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -263,13 +266,95 @@ class SuperAdminController extends AbstractController
     }
 
     #[Route('/services', name: 'super_admin_services')]
-    public function services(): Response
+    public function services(ServiceRepository $serviceRepo): Response
     {
         $this->denyAccessUnlessGranted('ROLE_SUPER_ADMIN');
         
+        // Récupérer tous les services (actifs et inactifs)
+        $services = $serviceRepo->findBy([], ['nom' => 'ASC']);
+        
         return $this->render('super_admin/services.html.twig', [
-            'message' => 'Gestion des services du cabinet',
+            'services' => $services,
         ]);
+    }
+
+    #[Route('/service/nouveau', name: 'super_admin_nouveau_service')]
+    #[Route('/service/{id}/editer', name: 'super_admin_editer_service')]
+    public function nouveauService(
+        Request $request,
+        EntityManagerInterface $entityManager,
+        ?Service $service = null
+    ): Response {
+        $this->denyAccessUnlessGranted('ROLE_SUPER_ADMIN');
+
+        $isNew = $service === null;
+        if ($isNew) {
+            $service = new Service();
+        }
+
+        $form = $this->createForm(ServiceType::class, $service);
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            try {
+                // Pour un nouveau service, on doit le persister avant flush
+                if ($isNew) {
+                    $entityManager->persist($service);
+                }
+                
+                // flush() enregistre physiquement les modifications dans la base de données
+                $entityManager->flush();
+
+                $this->addFlash('success', $isNew ? 'Service créé avec succès et enregistré dans la base de données !' : 'Service modifié avec succès et mis à jour dans la base de données !');
+                return $this->redirectToRoute('super_admin_services');
+            } catch (\Exception $e) {
+                $this->addFlash('danger', 'Une erreur est survenue lors de l\'enregistrement : ' . $e->getMessage());
+            }
+        }
+
+        return $this->render('super_admin/nouveau_service.html.twig', [
+            'form' => $form->createView(),
+            'service' => $service,
+        ]);
+    }
+
+    #[Route('/service/{id}/supprimer', name: 'super_admin_supprimer_service')]
+    public function supprimerService(
+        int $id,
+        ServiceRepository $serviceRepo,
+        EntityManagerInterface $entityManager,
+        RendezVousRepository $rdvRepo
+    ): Response {
+        $this->denyAccessUnlessGranted('ROLE_SUPER_ADMIN');
+
+        $service = $serviceRepo->find($id);
+
+        if (!$service) {
+            $this->addFlash('danger', 'Service introuvable.');
+            return $this->redirectToRoute('super_admin_services');
+        }
+
+        try {
+            // Vérifier si le service a des rendez-vous associés
+            $rendezVous = $rdvRepo->findBy(['service' => $service]);
+            $nbRdv = count($rendezVous);
+            
+            // Marquer le service pour suppression (CASCADE supprimera automatiquement les rendez-vous associés)
+            $entityManager->remove($service);
+            
+            // flush() supprime physiquement le service de la base de données
+            $entityManager->flush();
+
+            if ($nbRdv > 0) {
+                $this->addFlash('warning', 'Service supprimé avec succès. ' . $nbRdv . ' rendez-vous associé(s) ont également été supprimé(s) de la base de données.');
+            } else {
+                $this->addFlash('warning', 'Service supprimé avec succès de la base de données.');
+            }
+        } catch (\Exception $e) {
+            $this->addFlash('danger', 'Une erreur est survenue lors de la suppression : ' . $e->getMessage());
+        }
+
+        return $this->redirectToRoute('super_admin_services');
     }
 
     #[Route('/rapports', name: 'super_admin_rapports')]

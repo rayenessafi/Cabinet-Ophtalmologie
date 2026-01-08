@@ -7,6 +7,8 @@ use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
 use Symfony\Component\Form\Extension\Core\Type\PasswordType;
 use Symfony\Component\Form\Extension\Core\Type\TelType;
+use Symfony\Component\Form\Extension\Core\Type\TextareaType;
+use Symfony\Component\Form\Extension\Core\Type\EmailType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\Validator\Constraints\IsTrue;
@@ -19,7 +21,6 @@ class RegistrationFormType extends AbstractType
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
-            ->add('email')
             ->add('nom', null, [
                 'label' => 'Nom',
                 'attr' => ['placeholder' => 'Votre nom de famille'],
@@ -47,7 +48,19 @@ class RegistrationFormType extends AbstractType
                     ]),
                 ],
             ])
-            ->add('adresse')
+            ->add('adresse', TextareaType::class, [
+                'label' => 'Adresse',
+                'attr' => [
+                    'rows' => 3,
+                    'placeholder' => 'Votre adresse complète',
+                    'style' => 'resize: vertical;'
+                ],
+                'required' => false,
+            ])
+            ->add('email', EmailType::class, [
+                'label' => 'Email',
+                'attr' => ['placeholder' => 'Votre adresse email'],
+            ])
             ->add('agreeTerms', CheckboxType::class, [
                 'mapped' => false,
                 'constraints' => [

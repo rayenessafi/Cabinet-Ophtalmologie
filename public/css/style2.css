@@ -38,16 +38,34 @@
             text-align: left;
         }
 
-        .form-group input {
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+            color: #333;
+            font-size: 14px;
+        }
+
+        .form-group input,
+        .form-group textarea {
             width: 100%;
             padding: 10px;
             border-radius: 10px;
             border: 1px solid #ccc;
             outline: none;
             transition: 0.3s;
+            font-family: inherit;
+            font-size: 14px;
+            box-sizing: border-box;
         }
 
-        .form-group input:focus {
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
             border-color: #9b59b6;
         }
 
